@@ -2425,40 +2425,6 @@
       closeModal('modal-transaction');
       deleteTransaction(originalKid, editId);
     }
-      document.getElementById('tx-type').value = defaultType;
-      document.getElementById('tx-amount').value = '';
-      document.getElementById('tx-desc').value = '';
-      document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
-      openModal('modal-transaction');
-    }
-
-    function submitNewTransaction(e) {
-      e.preventDefault();
-      const kidKey = document.getElementById('tx-kid').value;
-      const type = document.getElementById('tx-type').value;
-      const currency = document.getElementById('tx-currency').value;
-      const rawAmount = Math.abs(parseFloat(document.getElementById('tx-amount').value));
-      const date = document.getElementById('tx-date').value;
-      const desc = document.getElementById('tx-desc').value.trim();
-
-      if (!rawAmount || rawAmount <= 0) return;
-
-      const signed = (type === 'Deposito') ? rawAmount : -rawAmount;
-      const targetList = getKidTransactions(kidKey, '2026');
-      targetList.push({
-        id: 'tx-' + Date.now(),
-        date,
-        type,
-        desc,
-        usd: currency === 'USD' ? signed : 0,
-        mxn: currency === 'MXN' ? signed : 0
-      });
-
-      runMonthlyInterestAutomation(false);
-      closeModal('modal-transaction');
-      showToast(state.lang === 'es' ? `Movimiento guardado para ${state.data[kidKey].name}` : `Transaction saved for ${state.data[kidKey].name}`, 'success');
-      renderApp();
-    }
 
     function openFxModal() {
       if (!state.isBankerUnlocked) {
