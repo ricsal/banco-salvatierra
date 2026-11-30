@@ -1,0 +1,1609 @@
+{
+  "updatedAt": "2026-11-30T04:12:35.495Z",
+  "rateHistory": [
+    {
+      "date": "2025-01-01",
+      "rate": 5,
+      "note": "Tasa inicial Banco Salvatierra (5.0% APY)"
+    },
+    {
+      "date": "2026-01-01",
+      "rate": 10,
+      "note": "Actualización de tasa APY"
+    }
+  ],
+  "accounts": {
+    "Ricardo 2026": [
+      {
+        "id": "Ricardo_2026_0_spkr",
+        "date": "2026-01-01",
+        "type": "Saldo 2025",
+        "details": "Saldo 2025",
+        "usd": 86.12,
+        "mxn": 500,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_1_eeto",
+        "date": "2026-02-15",
+        "type": "Deposito",
+        "details": "Cacas de Enero y 15 Feb",
+        "usd": 20,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_2_13yp",
+        "date": "2026-02-15",
+        "type": "Retiro",
+        "details": "Pago Control remoto",
+        "usd": -7.5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_3_68u4",
+        "date": "2026-02-15",
+        "type": "Retiro",
+        "details": "Googles",
+        "usd": -5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_4_5e17",
+        "date": "2026-02-15",
+        "type": "Retiro",
+        "details": "Iglesia",
+        "usd": -1,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_5_2qav",
+        "date": "2026-04-07",
+        "type": "Deposito",
+        "details": "Pago Cacas",
+        "usd": 25,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_6_hlsh",
+        "date": "2026-05-03",
+        "type": "deposito",
+        "details": "pago cacas y jardin",
+        "usd": 26,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_7_73v2",
+        "date": "2026-06-12",
+        "type": "Deposito",
+        "details": "Pago clases",
+        "usd": 300,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_8_daii",
+        "date": "2026-07-12",
+        "type": "Retiro",
+        "details": "multa",
+        "usd": -35,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_9_1qih",
+        "date": "2026-07-22",
+        "type": "Retiro",
+        "details": "Pintura",
+        "usd": -75,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_10_msru",
+        "date": "2026-08-25",
+        "type": "Retiro",
+        "details": "multa",
+        "usd": -35,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_11_ow28",
+        "date": "2026-10-01",
+        "type": "Retiro",
+        "details": "Celular",
+        "usd": -90,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_12_fr7t",
+        "date": "2026-10-20",
+        "type": "Retiro",
+        "details": "Horno de Microndas",
+        "usd": -50,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_13_9mxi",
+        "date": "2026-11-01",
+        "type": "Deposito",
+        "details": "Cacas Agost a Oct",
+        "usd": 20,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_14_6uhv",
+        "date": "2026-04-06",
+        "type": "Deposito",
+        "details": "Nina Esme Cumple",
+        "usd": 0,
+        "mxn": 1000,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2026_15_d3ek",
+        "date": "2026-11-26",
+        "type": "Deposito",
+        "details": "Efectivo Deposito",
+        "usd": 0,
+        "mxn": 720,
+        "autoInterest": false
+      },
+      {
+        "id": "auto_int_Ricardo_2026_2026-01",
+        "date": "2026-01-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $86.12 USD / $500 MXN)",
+        "usd": 0.72,
+        "mxn": 4.17,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Ricardo_2026_2026-02",
+        "date": "2026-02-28",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $89.37 USD / $500 MXN)",
+        "usd": 0.74,
+        "mxn": 4.17,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Ricardo_2026_2026-03",
+        "date": "2026-03-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $92.62 USD / $500 MXN)",
+        "usd": 0.77,
+        "mxn": 4.17,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Ricardo_2026_2026-04",
+        "date": "2026-04-30",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $112.62 USD / $1333 MXN)",
+        "usd": 0.94,
+        "mxn": 11.11,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Ricardo_2026_2026-05",
+        "date": "2026-05-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $141.94 USD / $1500 MXN)",
+        "usd": 1.18,
+        "mxn": 12.5,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Ricardo_2026_2026-06",
+        "date": "2026-06-30",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $333.62 USD / $1500 MXN)",
+        "usd": 2.78,
+        "mxn": 12.5,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Ricardo_2026_2026-07",
+        "date": "2026-07-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $396.85 USD / $1500 MXN)",
+        "usd": 3.31,
+        "mxn": 12.5,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Ricardo_2026_2026-08",
+        "date": "2026-08-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $325.72 USD / $1500 MXN)",
+        "usd": 2.71,
+        "mxn": 12.5,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Ricardo_2026_2026-09",
+        "date": "2026-09-30",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $298.62 USD / $1500 MXN)",
+        "usd": 2.49,
+        "mxn": 12.5,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Ricardo_2026_2026-10",
+        "date": "2026-10-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $189.27 USD / $1500 MXN)",
+        "usd": 1.58,
+        "mxn": 12.5,
+        "autoInterest": true
+      }
+    ],
+    "Ricardo 2025": [
+      {
+        "id": "Ricardo_2025_0_podb",
+        "date": "2024-12-15",
+        "type": "Deposito",
+        "details": "Tarjeta de Regalo de cumpleanos",
+        "usd": 50,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_1_akcx",
+        "date": "2024-12-15",
+        "type": "Deposito",
+        "details": "Regalos de Navidad Edgar y Clau",
+        "usd": 30,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_2_8iv2",
+        "date": "2024-12-15",
+        "type": "Deposito",
+        "details": "Deposito en Efectivo",
+        "usd": 10,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_3_ssrd",
+        "date": "2024-12-15",
+        "type": "Deposito",
+        "details": "Abuelo Richard en Nov",
+        "usd": 0,
+        "mxn": 500,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_4_w2hb",
+        "date": "2024-12-15",
+        "type": "Deposito",
+        "details": "Padrino Hugo",
+        "usd": 0,
+        "mxn": 500,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_5_0kxv",
+        "date": "2024-12-15",
+        "type": "Deposito",
+        "details": "Nina Quetita",
+        "usd": 0,
+        "mxn": 500,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_6_tdtv",
+        "date": "2024-12-15",
+        "type": "Retiro",
+        "details": "Comida Animales",
+        "usd": 0,
+        "mxn": -200,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_7_89gd",
+        "date": "2024-12-15",
+        "type": "Retiro",
+        "details": "Cambio de divisa (tipo de cambio 20.12MXP x 1 USD",
+        "usd": 0,
+        "mxn": -1300,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_8_hequ",
+        "date": "2024-12-15",
+        "type": "Deposito",
+        "details": "Cambio de divisa (tipo de cambio 20.12MXP x 1 USD",
+        "usd": 64.62,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_9_c7k5",
+        "date": "2024-12-24",
+        "type": "Deposito",
+        "details": "Deposito abuelo",
+        "usd": 0,
+        "mxn": 200,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_10_mh6p",
+        "date": "2024-12-31",
+        "type": "Deposito",
+        "details": "Alcancia",
+        "usd": 0,
+        "mxn": 400,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_11_0aei",
+        "date": "2025-01-03",
+        "type": "Deposito",
+        "details": "pago caca",
+        "usd": 5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_12_z4z9",
+        "date": "2025-01-03",
+        "type": "Retiro",
+        "details": "Boleto Disneyland",
+        "usd": -120,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_13_vfz6",
+        "date": "2025-01-17",
+        "type": "Deposito",
+        "details": "Trabajo",
+        "usd": 2.5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_14_g9qa",
+        "date": "2025-01-19",
+        "type": "Deposito",
+        "details": "niñero",
+        "usd": 2,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_15_euwp",
+        "date": "2025-02-01",
+        "type": "Deposito",
+        "details": "Raton - Fer",
+        "usd": 19,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_16_6830",
+        "date": "2025-02-23",
+        "type": "Deposito",
+        "details": "Cacas y niñeros",
+        "usd": 20,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_17_jxvw",
+        "date": "2025-03-15",
+        "type": "Deposito",
+        "details": "Cacas y niñeros",
+        "usd": 2.5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_18_kd4j",
+        "date": "2025-04-08",
+        "type": "Retiro",
+        "details": "Seaworld",
+        "usd": -70,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_19_uhph",
+        "date": "2026-11-29",
+        "type": "deuda",
+        "details": "Chamarra",
+        "usd": -30,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_20_wtdp",
+        "date": "2026-11-29",
+        "type": "deuda",
+        "details": "camiseta",
+        "usd": -4.5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_21_384m",
+        "date": "2026-11-29",
+        "type": "Deposito",
+        "details": "cacas",
+        "usd": 10,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_22_yn81",
+        "date": "2026-11-29",
+        "type": "Deposito",
+        "details": "Deposito",
+        "usd": 25,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_23_t488",
+        "date": "2026-11-29",
+        "type": "Retiro",
+        "details": "multa",
+        "usd": -1,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_24_kgc4",
+        "date": "2026-11-29",
+        "type": "Deposito",
+        "details": "Regalo Clau",
+        "usd": 100,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_25_t29l",
+        "date": "2025-07-26",
+        "type": "Deposito",
+        "details": "galletad",
+        "usd": 0,
+        "mxn": 50,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_26_apir",
+        "date": "2025-07-26",
+        "type": "Retiro",
+        "details": "Sofia regslo",
+        "usd": 0,
+        "mxn": -300,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_27_ujh8",
+        "date": "2025-07-25",
+        "type": "Deposito",
+        "details": "Deposito",
+        "usd": 0,
+        "mxn": 320,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_28_t49a",
+        "date": "2025-08-02",
+        "type": "Deposito",
+        "details": "galletas",
+        "usd": 0,
+        "mxn": 50,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_29_410r",
+        "date": "2025-08-17",
+        "type": "Deposito",
+        "details": "dep",
+        "usd": 0,
+        "mxn": 40,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_30_6112",
+        "date": "2025-09-01",
+        "type": "Deposito",
+        "details": "Cacas",
+        "usd": 5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_31_s0b5",
+        "date": "2025-09-03",
+        "type": "Deposito",
+        "details": "Lavar banos",
+        "usd": 10,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_32_6acf",
+        "date": "2025-09-07",
+        "type": "Retiro",
+        "details": "Cambio de divisa",
+        "usd": 0,
+        "mxn": -760,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_33_3h1z",
+        "date": "2025-09-07",
+        "type": "Deposito",
+        "details": "Cambio de divisa",
+        "usd": 41,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_34_6sv2",
+        "date": "2025-11-09",
+        "type": "Deposito",
+        "details": "Recoger Cacas",
+        "usd": 20,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_35_3zcl",
+        "date": "2025-11-09",
+        "type": "Pago",
+        "details": "Dinsey 120",
+        "usd": -120,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_36_1x5p",
+        "date": "2025-11-09",
+        "type": "Pago",
+        "details": "Multas Bicicleta/Croquetas",
+        "usd": -10,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_37_8o4e",
+        "date": "2025-12-09",
+        "type": "pago",
+        "details": "audifonos",
+        "usd": -30,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_38_a2dg",
+        "date": "2025-12-09",
+        "type": "pago",
+        "details": "multa",
+        "usd": -15,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_39_vzqo",
+        "date": "2025-12-25",
+        "type": "Deposito",
+        "details": "abuelo",
+        "usd": 0,
+        "mxn": 500,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_40_7mwv",
+        "date": "2025-12-12",
+        "type": "Deposito",
+        "details": "regalo rucardo",
+        "usd": 50,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_41_uefj",
+        "date": "2025-12-25",
+        "type": "Deposito",
+        "details": "regalo abuela",
+        "usd": 20,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_42_nw07",
+        "date": "2026-02-15",
+        "type": "Deposito",
+        "details": "Cacas de Enero y 15 Feb",
+        "usd": 20,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_43_c9na",
+        "date": "2026-02-15",
+        "type": "Retiro",
+        "details": "Pago Control remoto",
+        "usd": -7.5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Ricardo_2025_44_kxy8",
+        "date": "2026-02-15",
+        "type": "Retiro",
+        "details": "Googles",
+        "usd": -5,
+        "mxn": 0,
+        "autoInterest": false
+      }
+    ],
+    "Sofia": [
+      {
+        "id": "Sofia_0_pxd4",
+        "date": "2024-12-15",
+        "type": "Deposito",
+        "details": "Abuelo Richard en Nov",
+        "usd": 0,
+        "mxn": 500,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_1_u9vx",
+        "date": "2024-12-15",
+        "type": "Deposito",
+        "details": "Tio Tono",
+        "usd": 0,
+        "mxn": 500,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_2_wofk",
+        "date": "2024-12-15",
+        "type": "Deposito",
+        "details": "Desposito en efectivo",
+        "usd": 20,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_3_ghnh",
+        "date": "2024-12-15",
+        "type": "Retiro",
+        "details": "Juguete",
+        "usd": -10,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_4_mgn6",
+        "date": "2024-12-15",
+        "type": "Retiro",
+        "details": "Cambio de divisa (tipo de cambio 20.12MXP x 1 USD",
+        "usd": 0,
+        "mxn": -1000,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_5_azt1",
+        "date": "2024-12-15",
+        "type": "Deposito",
+        "details": "Cambio de divisa (tipo de cambio 20.12MXP x 1 USD",
+        "usd": 49.7,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_6_eo0t",
+        "date": "2024-12-15",
+        "type": "Deposito",
+        "details": "Desposito en efectivo",
+        "usd": 40,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_7_u81v",
+        "date": "2024-12-24",
+        "type": "Deposito",
+        "details": "Deposito abuelo",
+        "usd": 0,
+        "mxn": 200,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_8_x3o2",
+        "date": "2025-01-07",
+        "type": "Deposito",
+        "details": "Calcomanias",
+        "usd": 10,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_9_vot5",
+        "date": "2025-01-08",
+        "type": "Deposito",
+        "details": "deposito",
+        "usd": 0,
+        "mxn": 50,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_10_ja79",
+        "date": "2025-01-17",
+        "type": "Deposito",
+        "details": "Pago garage",
+        "usd": 2.5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_11_ayen",
+        "date": "2025-01-19",
+        "type": "Deposito",
+        "details": "niñera",
+        "usd": 8,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_12_uo2g",
+        "date": "2025-01-20",
+        "type": "Retiro",
+        "details": "Pago boleto de dis",
+        "usd": -120,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_13_j22d",
+        "date": "2025-01-31",
+        "type": "Retiro",
+        "details": "Cambio de divisa (tipo de cambio 20.67MXP x 1 USD",
+        "usd": 0,
+        "mxn": -250,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_14_au98",
+        "date": "2025-01-31",
+        "type": "Deposito",
+        "details": "Cambio de divisa (tipo de cambio 20.67MXP x 1 USD",
+        "usd": 12.09,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_15_5s34",
+        "date": "2025-01-31",
+        "type": "Deposito",
+        "details": "Dinero LA",
+        "usd": 15,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_16_577e",
+        "date": "2025-02-01",
+        "type": "Deposito",
+        "details": "limpieza garage",
+        "usd": 5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_17_ujd2",
+        "date": "2025-02-09",
+        "type": "Deposito",
+        "details": "limpieza garage",
+        "usd": 5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_18_x6ip",
+        "date": "2025-02-16",
+        "type": "Deposito",
+        "details": "limpieza garage",
+        "usd": 5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_19_1jxs",
+        "date": "2025-02-17",
+        "type": "Deposito",
+        "details": "Disney saving",
+        "usd": 16,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_20_yngv",
+        "date": "2025-02-23",
+        "type": "Deposito",
+        "details": "limpieza garage",
+        "usd": 5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_21_y14i",
+        "date": "2025-03-15",
+        "type": "Deposito",
+        "details": "limpieza garage",
+        "usd": 5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_22_f5mh",
+        "date": "2025-04-06",
+        "type": "Deposito",
+        "details": "limpieza garage",
+        "usd": 5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_23_9rgf",
+        "date": "2025-04-06",
+        "type": "Retiro",
+        "details": "pago seaworld",
+        "usd": -67,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_24_tzre",
+        "date": "2026-11-29",
+        "type": "deuda",
+        "details": "camiseta klinex",
+        "usd": -8.5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_25_iwre",
+        "date": "2026-11-29",
+        "type": "pago",
+        "details": "limpieza garage",
+        "usd": 10,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_26_c6ef",
+        "date": "2026-11-29",
+        "type": "Deposito",
+        "details": "dep",
+        "usd": 19,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_27_9y4e",
+        "date": "2025-07-20",
+        "type": "Deposito",
+        "details": "",
+        "usd": 0,
+        "mxn": 300,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_28_9hf7",
+        "date": "2025-07-24",
+        "type": "Deposito",
+        "details": "abuelo",
+        "usd": 100,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_29_swbu",
+        "date": "2025-07-24",
+        "type": "Deposito",
+        "details": "ricardito regalo",
+        "usd": 0,
+        "mxn": 300,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_30_v0om",
+        "date": "2025-07-25",
+        "type": "Deposito",
+        "details": "",
+        "usd": 0,
+        "mxn": 150,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_31_qduy",
+        "date": "2025-08-02",
+        "type": "Deposito",
+        "details": "Gallets",
+        "usd": 0,
+        "mxn": 70,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_32_bniz",
+        "date": "2025-08-23",
+        "type": "ret",
+        "details": "sol de jan",
+        "usd": -35,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_33_84u5",
+        "date": "2025-08-31",
+        "type": "Deposio",
+        "details": "",
+        "usd": 5,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_34_dfso",
+        "date": "2025-09-01",
+        "type": "Deposito",
+        "details": "Garage / Limpieza",
+        "usd": 23,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_35_z5lv",
+        "date": "2025-09-07",
+        "type": "Retiro",
+        "details": "Tipo de Cambio",
+        "usd": 0,
+        "mxn": -820,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_36_pbwe",
+        "date": "2025-09-07",
+        "type": "Deposito",
+        "details": "Tipo de Cambio",
+        "usd": 44,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_37_ptzc",
+        "date": "2025-11-09",
+        "type": "Deposito",
+        "details": "Garage / Limpieza",
+        "usd": 20,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_38_dmxi",
+        "date": "2025-11-09",
+        "type": "Deposito",
+        "details": "Accidentes de Maple",
+        "usd": 10,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_39_z8vl",
+        "date": "2025-11-09",
+        "type": "Retiro",
+        "details": "Pago Disney 120",
+        "usd": -120,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_40_vc90",
+        "date": "2025-11-05",
+        "type": "Pago",
+        "details": "Dentista",
+        "usd": -500,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_41_glgw",
+        "date": "2025-12-25",
+        "type": "Deposito",
+        "details": "abuelos",
+        "usd": 0,
+        "mxn": 500,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_42_6u1u",
+        "date": "2025-12-25",
+        "type": "Deposito",
+        "details": "regalo abuelo r",
+        "usd": 50,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_43_1jv1",
+        "date": "2025-12-25",
+        "type": "Deposio",
+        "details": "regalo abuela",
+        "usd": 20,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_44_ovwx",
+        "date": "2025-12-25",
+        "type": "Deposio",
+        "details": "Clau",
+        "usd": 100,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_45_cmyo",
+        "date": "2026-02-15",
+        "type": "Deposito",
+        "details": "Garage Enero y Feb",
+        "usd": 20,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_46_gh29",
+        "date": "2026-04-04",
+        "type": "Deposito",
+        "details": "garage marzo al 4 de abril",
+        "usd": 20,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_47_g3yg",
+        "date": "2026-06-11",
+        "type": "Deposio",
+        "details": "Calificacioned",
+        "usd": 300,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_48_me6o",
+        "date": "2026-07-22",
+        "type": "Deposito",
+        "details": "Dinero cumple (Clau Edgar)",
+        "usd": 115,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_49_mddv",
+        "date": "2026-07-22",
+        "type": "Retiro",
+        "details": "Multa",
+        "usd": -35,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_50_7wvt",
+        "date": "2026-08-01",
+        "type": "Retiro",
+        "details": "Audifonos Owala",
+        "usd": -60,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_51_q12r",
+        "date": "2026-10-01",
+        "type": "Retiro",
+        "details": "Celular",
+        "usd": -180,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_52_fe47",
+        "date": "2026-11-01",
+        "type": "Pago",
+        "details": "Garage",
+        "usd": 20,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_53_tzyb",
+        "date": "2026-11-01",
+        "type": "Pago",
+        "details": "Cumple Nina Esme",
+        "usd": 0,
+        "mxn": 1000,
+        "autoInterest": false
+      },
+      {
+        "id": "Sofia_54_o9nt",
+        "date": "2026-11-01",
+        "type": "Cambio MXN to USD",
+        "details": "Cambio MXN to USD",
+        "usd": 76.15,
+        "mxn": -1500,
+        "autoInterest": false
+      },
+      {
+        "id": "auto_int_Sofia_2024-12",
+        "date": "2024-12-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $54.67 USD / $52 MXN)",
+        "usd": 0.23,
+        "mxn": 0.22,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2025-01",
+        "date": "2025-01-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $66.75 USD / $231 MXN)",
+        "usd": 0.28,
+        "mxn": 0.96,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2025-02",
+        "date": "2025-02-28",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $46.11 USD / $0 MXN)",
+        "usd": 0.19,
+        "mxn": 0,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2025-03",
+        "date": "2025-03-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $66.03 USD / $0 MXN)",
+        "usd": 0.28,
+        "mxn": 0,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2025-04",
+        "date": "2025-04-30",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $16.62 USD / $0 MXN)",
+        "usd": 0.07,
+        "mxn": 0,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2025-05",
+        "date": "2025-05-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $6.29 USD / $0 MXN)",
+        "usd": 0.03,
+        "mxn": 0,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2025-06",
+        "date": "2025-06-30",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $6.29 USD / $0 MXN)",
+        "usd": 0.03,
+        "mxn": 0,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2025-07",
+        "date": "2025-07-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $32.10 USD / $227 MXN)",
+        "usd": 0.13,
+        "mxn": 0.95,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2025-08",
+        "date": "2025-08-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $96.29 USD / $818 MXN)",
+        "usd": 0.4,
+        "mxn": 3.41,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2025-09",
+        "date": "2025-09-30",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $134.49 USD / $164 MXN)",
+        "usd": 0.56,
+        "mxn": 0.68,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2025-10",
+        "date": "2025-10-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $143.29 USD / $0 MXN)",
+        "usd": 0.6,
+        "mxn": 0,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2025-11",
+        "date": "2025-11-30",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $19.11 USD / $0 MXN)",
+        "usd": 0.08,
+        "mxn": 0,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2025-12",
+        "date": "2025-12-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $0.00 USD / $113 MXN)",
+        "usd": 0,
+        "mxn": 0.47,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2026-01",
+        "date": "2026-01-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $0.00 USD / $500 MXN)",
+        "usd": 0,
+        "mxn": 4.17,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2026-02",
+        "date": "2026-02-28",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $0.00 USD / $500 MXN)",
+        "usd": 0,
+        "mxn": 4.17,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2026-03",
+        "date": "2026-03-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $0.00 USD / $500 MXN)",
+        "usd": 0,
+        "mxn": 4.17,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2026-04",
+        "date": "2026-04-30",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $0.00 USD / $500 MXN)",
+        "usd": 0,
+        "mxn": 4.17,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2026-05",
+        "date": "2026-05-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $0.00 USD / $500 MXN)",
+        "usd": 0,
+        "mxn": 4.17,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2026-06",
+        "date": "2026-06-30",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $42.19 USD / $500 MXN)",
+        "usd": 0.35,
+        "mxn": 4.17,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2026-07",
+        "date": "2026-07-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $89.10 USD / $500 MXN)",
+        "usd": 0.74,
+        "mxn": 4.17,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2026-08",
+        "date": "2026-08-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $83.29 USD / $500 MXN)",
+        "usd": 0.69,
+        "mxn": 4.17,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2026-09",
+        "date": "2026-09-30",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $83.29 USD / $500 MXN)",
+        "usd": 0.69,
+        "mxn": 4.17,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Sofia_2026-10",
+        "date": "2026-10-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $0.00 USD / $500 MXN)",
+        "usd": 0,
+        "mxn": 4.17,
+        "autoInterest": true
+      }
+    ],
+    "Fernanda": [
+      {
+        "id": "Fernanda_0_v92e",
+        "date": "2025-01-02",
+        "type": "Deposito",
+        "details": "Loteria y abuelo",
+        "usd": 0,
+        "mxn": 150,
+        "autoInterest": false
+      },
+      {
+        "id": "Fernanda_1_tbnm",
+        "date": "2025-02-01",
+        "type": "Deposito",
+        "details": "Ricardo",
+        "usd": 1,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Fernanda_2_qlcd",
+        "date": "2025-09-03",
+        "type": "Deposito",
+        "details": "Limpieza",
+        "usd": 2,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "Fernanda_3_hqhp",
+        "date": "2025-12-25",
+        "type": "deposito",
+        "details": "abuelo",
+        "usd": 0,
+        "mxn": 700,
+        "autoInterest": false
+      },
+      {
+        "id": "Fernanda_4_ycxu",
+        "date": "2025-12-25",
+        "type": "depositoy",
+        "details": "abuelos nav",
+        "usd": 75,
+        "mxn": 0,
+        "autoInterest": false
+      },
+      {
+        "id": "auto_int_Fernanda_2025-01",
+        "date": "2025-01-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $0.00 USD / $145 MXN)",
+        "usd": 0,
+        "mxn": 0.6,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2025-02",
+        "date": "2025-02-28",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $1.00 USD / $150 MXN)",
+        "usd": 0,
+        "mxn": 0.63,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2025-03",
+        "date": "2025-03-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $1.00 USD / $150 MXN)",
+        "usd": 0,
+        "mxn": 0.63,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2025-04",
+        "date": "2025-04-30",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $1.00 USD / $150 MXN)",
+        "usd": 0,
+        "mxn": 0.63,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2025-05",
+        "date": "2025-05-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $1.00 USD / $150 MXN)",
+        "usd": 0,
+        "mxn": 0.63,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2025-06",
+        "date": "2025-06-30",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $1.00 USD / $150 MXN)",
+        "usd": 0,
+        "mxn": 0.63,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2025-07",
+        "date": "2025-07-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $1.00 USD / $150 MXN)",
+        "usd": 0,
+        "mxn": 0.63,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2025-08",
+        "date": "2025-08-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $1.00 USD / $150 MXN)",
+        "usd": 0,
+        "mxn": 0.63,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2025-09",
+        "date": "2025-09-30",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $2.87 USD / $150 MXN)",
+        "usd": 0.01,
+        "mxn": 0.63,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2025-10",
+        "date": "2025-10-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $3.00 USD / $150 MXN)",
+        "usd": 0.01,
+        "mxn": 0.63,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2025-11",
+        "date": "2025-11-30",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $3.00 USD / $150 MXN)",
+        "usd": 0.01,
+        "mxn": 0.63,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2025-12",
+        "date": "2025-12-31",
+        "type": "Interes",
+        "details": "Interés mensual (5% APY • Prom: $19.94 USD / $308 MXN)",
+        "usd": 0.08,
+        "mxn": 1.28,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2026-01",
+        "date": "2026-01-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $78.00 USD / $850 MXN)",
+        "usd": 0.65,
+        "mxn": 7.08,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2026-02",
+        "date": "2026-02-28",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $78.00 USD / $850 MXN)",
+        "usd": 0.65,
+        "mxn": 7.08,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2026-03",
+        "date": "2026-03-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $78.00 USD / $850 MXN)",
+        "usd": 0.65,
+        "mxn": 7.08,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2026-04",
+        "date": "2026-04-30",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $78.00 USD / $850 MXN)",
+        "usd": 0.65,
+        "mxn": 7.08,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2026-05",
+        "date": "2026-05-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $78.00 USD / $850 MXN)",
+        "usd": 0.65,
+        "mxn": 7.08,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2026-06",
+        "date": "2026-06-30",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $78.00 USD / $850 MXN)",
+        "usd": 0.65,
+        "mxn": 7.08,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2026-07",
+        "date": "2026-07-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $78.00 USD / $850 MXN)",
+        "usd": 0.65,
+        "mxn": 7.08,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2026-08",
+        "date": "2026-08-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $78.00 USD / $850 MXN)",
+        "usd": 0.65,
+        "mxn": 7.08,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2026-09",
+        "date": "2026-09-30",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $78.00 USD / $850 MXN)",
+        "usd": 0.65,
+        "mxn": 7.08,
+        "autoInterest": true
+      },
+      {
+        "id": "auto_int_Fernanda_2026-10",
+        "date": "2026-10-31",
+        "type": "Interes",
+        "details": "Interés mensual (10% APY • Prom: $78.00 USD / $850 MXN)",
+        "usd": 0.65,
+        "mxn": 7.08,
+        "autoInterest": true
+      }
+    ]
+  }
+}
