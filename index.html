@@ -1,0 +1,2803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banco Salvatierra | Banca Familiar</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- SheetJS for real Excel (.xlsx) Export & Import -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .card-hover {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- PROFILE PICKER / PORTAL ENTRY SCREEN                                  -->
+  <!-- ===================================================================== -->
+  <div id="view-portal-picker" class="hidden min-h-screen flex flex-col justify-between bg-gradient-to-br from-slate-50 via-indigo-50/40 to-slate-100">
+    <!-- Top bar on picker -->
+    <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+          <i data-lucide="landmark" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 block leading-none">Banco Salvatierra</span>
+          <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider" data-i18n="picker_sub">Portal de Banca Familiar</span>
+        </div>
+      </div>
+      <button onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 shadow-sm transition cursor-pointer">
+        <i data-lucide="languages" class="w-4 h-4 text-indigo-600"></i>
+        <span class="lang-label-text">ES 🇲🇽</span>
+      </button>
+    </div>
+
+    <!-- Center Profile Cards -->
+    <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-10">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold mb-3">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span data-i18n="picker_badge">Acceso Individual por Usuario</span>
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" data-i18n="picker_title">¿Quién entra al banco hoy?</h1>
+        <p class="text-sm sm:text-base text-slate-500 mt-2" data-i18n="picker_desc">Selecciona tu perfil personal para ver tus ahorros, movimientos e intereses ganados cada mes.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Ricardo Card -->
+        <button onclick="enterUserPortal('ricardo')" class="card-hover group text-left bg-white rounded-3xl p-6 border border-blue-200/80 shadow-sm flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center text-2xl font-extrabold shadow-md shadow-blue-500/20 mb-4 group-hover:scale-105 transition">
+              R
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900">Ricardo</h2>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="picker_kid_desc">Mi cuenta personal, movimientos e intereses</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-600">
+            <span data-i18n="picker_enter">Entrar a mi portal</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+          </div>
+        </button>
+
+        <!-- Sofia Card -->
+        <button onclick="enterUserPortal('sofia')" class="card-hover group text-left bg-white rounded-3xl p-6 border border-emerald-200/80 shadow-sm flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-2xl font-extrabold shadow-md shadow-emerald-500/20 mb-4 group-hover:scale-105 transition">
+              S
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900">Sofia</h2>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="picker_kid_desc">Mi cuenta personal, movimientos e intereses</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-600">
+            <span data-i18n="picker_enter">Entrar a mi portal</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+          </div>
+        </button>
+
+        <!-- Fernanda Card -->
+        <button onclick="enterUserPortal('fernanda')" class="card-hover group text-left bg-white rounded-3xl p-6 border border-amber-200/80 shadow-sm flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center text-2xl font-extrabold shadow-md shadow-amber-500/20 mb-4 group-hover:scale-105 transition">
+              F
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900">Fernanda</h2>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="picker_kid_desc">Mi cuenta personal, movimientos e intereses</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-amber-600">
+            <span data-i18n="picker_enter">Entrar a mi portal</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+          </div>
+        </button>
+
+        <!-- Admin / Papá Card -->
+        <button onclick="enterUserPortal('admin')" class="card-hover group text-left bg-slate-900 text-white rounded-3xl p-6 border border-slate-800 shadow-lg flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 flex items-center justify-center shadow-md mb-4 group-hover:scale-105 transition">
+              <i data-lucide="shield-check" class="w-7 h-7"></i>
+            </div>
+            <h2 class="text-xl font-extrabold text-white" data-i18n="picker_admin_title">Admin • Papá</h2>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="picker_admin_desc">Vista global, registrar movimientos y configurar tasas de interés</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs font-bold text-amber-400">
+            <span data-i18n="picker_admin_enter">Vista General & Banco</span>
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </div>
+        </button>
+      </div>
+
+      <!-- Direct Bookmark Links Helper -->
+      <div class="mt-8 bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200/80 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+        <div class="flex items-center gap-2">
+          <i data-lucide="bookmark" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+          <span data-i18n="bookmark_tip"><strong>Tip para favoritos:</strong> Puedes abrir o guardar enlaces directos por usuario (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-indigo-700 font-mono">?user=ricardo</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-emerald-700 font-mono">?user=sofia</code>, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-amber-700 font-mono">?user=fernanda</code>).</span>
+        </div>
+        <button onclick="copyPortalLink('ricardo')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 whitespace-nowrap cursor-pointer" data-i18n="btn_copy_links">
+          Copiar enlace directo
+        </button>
+      </div>
+    </div>
+
+    <div class="text-center pb-6 text-xs text-slate-400">
+      Banco Salvatierra • Interés Mensual Automático sobre Saldo Promedio Diario
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APP SHELL (ACTIVE USER PORTAL OR ADMIN VIEW)                     -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden flex-1 flex flex-col">
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 gap-2">
+          <!-- Brand Logo + Switch Profile -->
+          <div class="flex items-center gap-3">
+            <button onclick="showPortalPicker()" class="flex items-center gap-2.5 text-left group cursor-pointer" title="Cambiar Usuario / Switch User">
+              <div id="header-brand-icon" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition">
+                <i data-lucide="landmark" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-none">
+                    Banco Salvatierra
+                  </span>
+                </div>
+                <span id="active-portal-badge" class="text-[11px] font-bold text-indigo-600 tracking-wide uppercase block mt-0.5">
+                  Portal Personal
+                </span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right Controls: Switch User, Language, Banker Mode (Admin), Excel -->
+          <div class="flex items-center gap-2">
+            <!-- Switch Profile Button -->
+            <button onclick="showPortalPicker()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition cursor-pointer">
+              <i data-lucide="users" class="w-3.5 h-3.5 text-indigo-600"></i>
+              <span class="hidden sm:inline" data-i18n="btn_switch_user">Cambiar Usuario</span>
+            </button>
+
+            <!-- Language Toggle -->
+            <button onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition cursor-pointer">
+              <i data-lucide="languages" class="w-3.5 h-3.5 text-indigo-600"></i>
+              <span class="lang-label-text">ES 🇲🇽</span>
+            </button>
+
+            <!-- Parent / Banker Mode Toggle (Shown in Admin View) -->
+            <button id="banker-toggle-btn" onclick="handleBankerModeClick()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer bg-slate-900 text-white hover:bg-slate-800">
+              <i id="banker-lock-icon" data-lucide="lock" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span id="banker-btn-text">Modo Banco</span>
+            </button>
+
+            <!-- Excel & Backup Menu -->
+            <div class="relative">
+              <button onclick="toggleDataMenu()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer" title="Excel & Backup">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+              </button>
+              <div id="data-menu-dropdown" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50">
+                <div class="px-4 py-2 border-b border-slate-100">
+                  <p class="text-xs font-bold text-slate-900 uppercase tracking-wider" data-i18n="menu_excel_title">Excel & Respaldo</p>
+                  <p class="text-[11px] text-slate-500" data-i18n="menu_excel_sub">Sincroniza con Banco Salvatierra.xlsx</p>
+                </div>
+                <button onclick="exportToExcel()" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 transition cursor-pointer">
+                  <i data-lucide="download" class="w-4 h-4 text-emerald-600"></i>
+                  <span data-i18n="btn_export_xlsx">Descargar Excel (.xlsx)</span>
+                </button>
+                <label class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 transition cursor-pointer">
+                  <i data-lucide="upload" class="w-4 h-4 text-indigo-600"></i>
+                  <span data-i18n="btn_import_xlsx">Importar Excel (.xlsx)</span>
+                  <input type="file" id="xlsx-file-input" accept=".xlsx,.xls,.csv" class="hidden" onchange="importFromExcel(event)" />
+                </label>
+                <div class="border-t border-slate-100 my-1"></div>
+                <button onclick="confirmResetData()" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 transition cursor-pointer">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                  <span data-i18n="btn_reset_data">Restaurar Datos Originales</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Sub-Navigation Tabs (Different for Admin vs Individual Kid) -->
+        <nav id="contextual-subnav" class="flex items-center gap-1.5 overflow-x-auto pb-3 pt-1 no-scrollbar">
+          <!-- Populated dynamically based on role (Admin vs Kid) -->
+        </nav>
+      </div>
+    </header>
+
+    <!-- Banker / Parent Action Bar (Visible in Admin when Modo Banco is unlocked) -->
+    <div id="banker-toolbar" class="hidden bg-slate-900 text-white border-b border-slate-800 shadow-inner">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 mr-1"></i>
+            <span data-i18n="banker_active">Modo Banco Activo (Papá)</span>
+          </span>
+          <span class="text-xs text-slate-400 hidden lg:inline" data-i18n="banker_hint">Registra movimientos, cambia divisas o ajusta la tasa variable de interés.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openTransactionModal('Deposito')" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btn_new_deposit">+ Depósito</span>
+          </button>
+          <button onclick="openTransactionModal('Retiro')" class="px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+            <i data-lucide="minus-circle" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btn_new_withdrawal">- Retiro / Pago</span>
+          </button>
+          <button onclick="openFxModal()" class="px-3 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+            <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btn_fx">Cambio USD ↔ MXN</span>
+          </button>
+          <button onclick="openRateModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+            <i data-lucide="percent" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btn_change_rate">Cambiar Tasa Interés</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION A: ADMIN GLOBAL OVERVIEW (ONLY VISIBLE IN ADMIN MODE)       -->
+      <!-- =================================================================== -->
+      <section id="section-admin-overview" class="hidden space-y-8">
+        <!-- Hero Banner -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white shadow-xl">
+          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-xs font-bold text-amber-300">
+                <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+                <span data-i18n="admin_hero_badge">Consola Administrativa • Banco Salvatierra</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="admin_hero_title">
+                Resumen Consolidado Familiar
+              </h1>
+              <p class="text-sm text-slate-300 leading-relaxed" data-i18n="admin_hero_desc">
+                Supervisa los saldos totales en custodia, el cumplimiento del Fondo de Emergencia ($50 USD) y el cálculo automático mensual de intereses sobre saldo promedio.
+              </p>
+            </div>
+            <!-- Total Vault Summary Pill -->
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 flex flex-row gap-6 shrink-0">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-300" data-i18n="total_family_usd">Total Bóveda USD</p>
+                <p id="overview-total-usd" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-0.5">$0.00</p>
+              </div>
+              <div class="w-px bg-white/15"></div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-300" data-i18n="total_family_mxn">Total Bóveda MXN</p>
+                <p id="overview-total-mxn" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-300 mt-0.5">$0.00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kid Account Cards Grid (Admin Quick Inspection) -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900" data-i18n="accounts_heading">Cuentas Individuales</h2>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold" id="admin-active-rate-pill">Tasa Actual: 5.0% APY</span>
+            </div>
+          </div>
+          <div id="family-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Recent Activity Across Family -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="px-6 py-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900" data-i18n="recent_family_activity">Últimos Movimientos de la Familia</h3>
+              <p class="text-xs text-slate-500" data-i18n="recent_family_sub">Las 10 transacciones más recientes en todas las cuentas</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl self-start">
+              <i data-lucide="shield" class="w-3.5 h-3.5 text-indigo-600"></i>
+              <span data-i18n="emergency_rule_badge">Regla Emergencia: $50.00 USD</span>
+            </span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200/70">
+                  <th class="py-3 px-6" data-i18n="col_kid">Cuenta</th>
+                  <th class="py-3 px-4" data-i18n="col_date">Fecha</th>
+                  <th class="py-3 px-4" data-i18n="col_type">Tipo</th>
+                  <th class="py-3 px-4" data-i18n="col_desc">Descripción</th>
+                  <th class="py-3 px-6 text-right" data-i18n="col_amount">Monto</th>
+                </tr>
+              </thead>
+              <tbody id="overview-recent-tbody" class="divide-y divide-slate-100 text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION B: INDIVIDUAL KID PORTAL / LEDGER VIEW                      -->
+      <!-- =================================================================== -->
+      <section id="section-kid-ledger" class="hidden space-y-6">
+        <!-- Kid Personal Hero Banner -->
+        <div id="kid-hero-banner" class="relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-lg bg-gradient-to-r from-blue-600 to-indigo-600">
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+              <div id="kid-avatar" class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-3xl font-extrabold text-white shadow-inner shrink-0">
+                R
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="kid-portal-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white uppercase tracking-wider">Portal Personal</span>
+                  <span id="kid-rate-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-slate-950">Ganando 5.0% APY</span>
+                </div>
+                <h1 id="kid-welcome-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">¡Hola, Ricardo! 👋</h1>
+                <p id="kid-subtitle" class="text-xs sm:text-sm text-white/85 mt-0.5">Aquí puedes ver tu dinero ahorrado, tus compras y los intereses que ganas cada mes.</p>
+              </div>
+            </div>
+
+            <!-- Action Controls on Right: Share Link + Ricardo 2025 Archive Toggle -->
+            <div class="flex flex-wrap items-center gap-2.5 self-start md:self-center">
+              <button onclick="copyCurrentPortalLink()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span data-i18n="btn_share_portal">Mi Enlace</span>
+              </button>
+
+              <!-- Ricardo 2025 Archive Toggle -->
+              <div id="ricardo-archive-control" class="hidden flex items-center gap-1 bg-black/20 p-1 rounded-xl border border-white/15">
+                <button onclick="setRicardoScope('2026')" id="btn-scope-2026" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-white text-slate-900 shadow-sm">
+                  <span data-i18n="scope_2026">Activo 2026</span>
+                </button>
+                <button onclick="setRicardoScope('2025')" id="btn-scope-2025" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-white/80 hover:text-white">
+                  <span data-i18n="scope_2025">Archivo 2025 (45)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -right-10 -bottom-14 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        </div>
+
+        <!-- 4 Metric Cards for Selected Kid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Total USD -->
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400" data-i18n="card_total_usd">Saldo Total USD</span>
+              <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <i data-lucide="dollar-sign" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p id="kid-stat-usd" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">$0.00</p>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="card_usd_sub">Dólares en tu cuenta</p>
+          </div>
+
+          <!-- Available to Spend (Total USD - $50 Emergency Fund) -->
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400" data-i18n="card_avail_usd">Disponible para Usar</span>
+              <span id="kid-avail-icon" class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <i data-lucide="wallet" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p id="kid-stat-avail" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">$0.00</p>
+            <p id="kid-stat-avail-note" class="text-xs text-slate-500 mt-1">Después de $50 emergencia</p>
+          </div>
+
+          <!-- Total Pesos MXN -->
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400" data-i18n="card_total_mxn">Saldo Pesos MXN</span>
+              <span class="w-8 h-8 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center">
+                <i data-lucide="coins" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p id="kid-stat-mxn" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">$0.00</p>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="card_mxn_sub">Pesos mexicanos (MXP)</p>
+          </div>
+
+          <!-- Interest Earned -->
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400" data-i18n="card_interest">Intereses Ganados</span>
+              <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <i data-lucide="trending-up" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <p id="kid-stat-interest" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-2">+$0.00</p>
+            <p id="kid-stat-interest-mxn" class="text-xs text-slate-500 mt-1">+$0.00 MXN en intereses</p>
+          </div>
+        </div>
+
+        <!-- Emergency Fund Cushion Progress Bar -->
+        <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield-alert" class="w-5 h-5 text-indigo-600"></i>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900" data-i18n="emergency_bar_title">Tu Fondo de Emergencia ($50.00 USD)</h3>
+            </div>
+            <span id="emergency-status-pill" class="text-xs font-bold px-3 py-1 rounded-full self-start sm:self-auto">
+              Protegido
+            </span>
+          </div>
+          <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden p-0.5">
+            <div id="emergency-progress-bar" class="h-full rounded-full transition-all duration-500 bg-emerald-500" style="width: 100%"></div>
+          </div>
+          <div class="flex justify-between text-[11px] font-medium text-slate-500 mt-2">
+            <span>$0.00 USD</span>
+            <span data-i18n="emergency_caption">Meta mínima intocable: $50.00 USD</span>
+            <span>$150+ USD</span>
+          </div>
+        </div>
+
+        <!-- Transaction History Table Card -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900" data-i18n="ledger_title">Historial de Movimientos</h3>
+              <p id="ledger-count-label" class="text-xs text-slate-500">Mostrando 0 movimientos</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <!-- Quick Admin Add Entry Button inside Kid Ledger -->
+              <button id="ledger-admin-add-btn" onclick="openTransactionModal('Deposito')" class="hidden px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span data-i18n="btn_add_entry">+ Nuevo Movimiento</span>
+              </button>
+              <!-- Search Input -->
+              <div class="relative flex-1 sm:flex-initial min-w-[190px]">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="ledger-search" oninput="renderKidLedgerView()" placeholder="Buscar concepto..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+              </div>
+              <!-- Type Filter -->
+              <select id="ledger-filter-type" onchange="renderKidLedgerView()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white focus:outline-none">
+                <option value="ALL" data-i18n="filter_all">Todos los tipos</option>
+                <option value="Deposito" data-i18n="filter_deposits">Depósitos (+)</option>
+                <option value="Retiro" data-i18n="filter_withdrawals">Retiros / Pagos (-)</option>
+                <option value="Interes" data-i18n="filter_interest">Intereses Ganados</option>
+                <option value="Cambio" data-i18n="filter_fx">Cambio Divisa</option>
+              </select>
+              <!-- Currency Filter -->
+              <select id="ledger-filter-currency" onchange="renderKidLedgerView()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 bg-white focus:outline-none">
+                <option value="ALL">USD + MXN</option>
+                <option value="USD">Solo USD ($)</option>
+                <option value="MXN">Solo MXN ($)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/90 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200/80">
+                  <th class="py-3.5 px-5" data-i18n="col_date">Fecha</th>
+                  <th class="py-3.5 px-4" data-i18n="col_type">Tipo</th>
+                  <th class="py-3.5 px-4" data-i18n="col_desc">Concepto / Descripción</th>
+                  <th class="py-3.5 px-4 text-right">USD ($)</th>
+                  <th class="py-3.5 px-4 text-right">MXN ($)</th>
+                  <th class="py-3.5 px-4 text-right" data-i18n="col_bal_usd">Saldo USD</th>
+                  <th class="py-3.5 px-5 text-right" data-i18n="col_bal_mxn">Saldo MXN</th>
+                  <th id="th-actions" class="hidden py-3.5 px-4 text-center">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="kid-ledger-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION C: MONTHLY AVERAGE BALANCE INTEREST & VARIABLE RATE LOG     -->
+      <!-- =================================================================== -->
+      <section id="section-interest-engine" class="hidden space-y-6">
+        <!-- Top Row: Current Active Rate + Automation Status -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Current Rate Card -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+                  <i data-lucide="percent" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="rate_card_badge">Tasa Variable Vigente</span>
+                </span>
+                <span id="auto-interest-status-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+                  <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                  <span data-i18n="auto_on_label">Auto-Mensual Activo</span>
+                </span>
+              </div>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span id="current-apy-display" class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">5.00%</span>
+                <span class="text-sm font-bold text-slate-500">APY (Anual)</span>
+              </div>
+              <p id="current-rate-meta" class="text-xs text-slate-500 mt-2">
+                Calculado automáticamente cada mes sobre el <strong>Saldo Promedio Diario (ADB)</strong> en USD y MXN.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <button id="btn-rate-card-edit" onclick="openRateModal()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="sliders" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span data-i18n="btn_modify_rate">Modificar Tasa / Registrar Cambio</span>
+              </button>
+              <button onclick="runMonthlyInterestAutomation(true)" class="px-3.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span data-i18n="btn_recalc_interest">Recalcular Meses</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Rate Change Audit History Table -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-bold text-slate-900" data-i18n="rate_history_title">Historial de Tasas de Interés (Bitácora)</h3>
+                <p class="text-xs text-slate-500" data-i18n="rate_history_sub">Registro histórico de cada cambio de tasa aplicable a los cálculos mensuales</p>
+              </div>
+              <i data-lucide="history" class="w-5 h-5 text-slate-400"></i>
+            </div>
+            <div class="overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50/90 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200/70">
+                    <th class="py-3 px-5" data-i18n="col_effective_date">Vigente Desde</th>
+                    <th class="py-3 px-4" data-i18n="col_rate">Tasa Anual</th>
+                    <th class="py-3 px-4" data-i18n="col_monthly_eq">Equiv. Mensual</th>
+                    <th class="py-3 px-5" data-i18n="col_note">Motivo / Nota</th>
+                  </tr>
+                </thead>
+                <tbody id="rate-history-tbody" class="divide-y divide-slate-100 text-xs">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Average Daily Balance (ADB) & Earned Interest Breakdown -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900" data-i18n="adb_table_title">Cálculo Mensual por Saldo Promedio Diario (ADB)</h3>
+              <p class="text-xs text-slate-500" data-i18n="adb_table_sub">Desglose mes a mes del saldo promedio diario, tasa vigente del periodo e interés acreditado automáticamente.</p>
+            </div>
+            <div id="adb-kid-filter-wrapper" class="flex items-center gap-2">
+              <select id="adb-kid-filter" onchange="renderInterestEngineView()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 bg-slate-50">
+                <option value="ALL" data-i18n="all_kids_opt">Todas las cuentas (Admin)</option>
+                <option value="ricardo">Ricardo</option>
+                <option value="sofia">Sofia</option>
+                <option value="fernanda">Fernanda</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/90 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200/80">
+                  <th class="py-3.5 px-5" data-i18n="col_month">Mes</th>
+                  <th class="py-3.5 px-4" data-i18n="col_kid">Cuenta</th>
+                  <th class="py-3.5 px-4 text-right" data-i18n="col_adb_usd">Saldo Prom. USD</th>
+                  <th class="py-3.5 px-4 text-right" data-i18n="col_adb_mxn">Saldo Prom. MXN</th>
+                  <th class="py-3.5 px-4 text-center" data-i18n="col_rate_applied">Tasa Aplicada</th>
+                  <th class="py-3.5 px-4 text-right text-emerald-700" data-i18n="col_int_usd">+Interés USD</th>
+                  <th class="py-3.5 px-4 text-right text-indigo-700" data-i18n="col_int_mxn">+Interés MXN</th>
+                  <th class="py-3.5 px-5 text-center" data-i18n="col_status">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="adb-ledger-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION D: INTERACTIVE SAVINGS & INTEREST SIMULATOR                 -->
+      <!-- =================================================================== -->
+      <section id="section-simulator" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span data-i18n="sim_badge">Magia del Interés Compuesto</span>
+              </span>
+              <h2 class="text-2xl font-extrabold text-slate-900" data-i18n="sim_title">Simulador de Ahorro e Intereses</h2>
+              <p class="text-sm text-slate-500 mt-1" data-i18n="sim_desc">Descubre cuánto dinero extra ganarás si mantienes tu dinero ahorrado sin gastarlo.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
+            <!-- Controls -->
+            <div class="lg:col-span-5 space-y-5 bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200/60">
+              <div id="sim-kid-selector-box">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-i18n="sim_select_kid">1. Cuenta</label>
+                <select id="sim-kid-select" onchange="updateSimulator()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-800">
+                  <option value="ricardo">Ricardo</option>
+                  <option value="sofia">Sofia</option>
+                  <option value="fernanda">Fernanda</option>
+                </select>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-slate-600" data-i18n="sim_monthly_deposit">Ahorro extra al mes (USD)</span>
+                  <span id="sim-monthly-val" class="text-indigo-600 font-extrabold">+$15 USD / mes</span>
+                </div>
+                <input type="range" id="sim-monthly-range" min="0" max="100" step="5" value="15" oninput="updateSimulator()" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-slate-600" data-i18n="sim_apy">Tasa de Interés Anual (APY)</span>
+                  <span id="sim-apy-val" class="text-emerald-600 font-extrabold">5% APY</span>
+                </div>
+                <input type="range" id="sim-apy-range" min="1" max="25" step="0.5" value="5" oninput="updateSimulator()" class="w-full accent-emerald-600 cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1.5">
+                  <span class="text-slate-600" data-i18n="sim_months">Tiempo ahorrando</span>
+                  <span id="sim-months-val" class="text-violet-600 font-extrabold">12 meses</span>
+                </div>
+                <input type="range" id="sim-months-range" min="3" max="36" step="3" value="12" oninput="updateSimulator()" class="w-full accent-violet-600 cursor-pointer" />
+              </div>
+            </div>
+
+            <!-- Results & Visual Bars -->
+            <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                  <p class="text-[11px] font-bold uppercase text-slate-400" data-i18n="sim_start_bal">Saldo Actual USD</p>
+                  <p id="sim-res-start" class="text-xl font-extrabold text-slate-800 mt-1">$0.00</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/70">
+                  <p class="text-[11px] font-bold uppercase text-amber-700" data-i18n="sim_free_money">Interés Gratis Ganado</p>
+                  <p id="sim-res-interest" class="text-xl font-extrabold text-amber-600 mt-1">+$0.00</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-500/20">
+                  <p class="text-[11px] font-bold uppercase text-indigo-200" data-i18n="sim_final_bal">Total Futuro USD</p>
+                  <p id="sim-res-final" class="text-2xl font-extrabold mt-1">$0.00</p>
+                </div>
+              </div>
+
+              <!-- Visual Chart Container -->
+              <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/60 flex-1 flex flex-col justify-end">
+                <p class="text-xs font-bold text-slate-600 mb-4" data-i18n="sim_chart_label">Crecimiento proyectado mes a mes:</p>
+                <div id="sim-bars-container" class="h-44 flex items-end gap-2 pt-4"></div>
+                <div class="flex items-center justify-center gap-6 mt-4 text-xs font-semibold text-slate-600">
+                  <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-indigo-500 inline-block"></span> <span data-i18n="legend_principal">Tus Ahorros</span></span>
+                  <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> <span data-i18n="legend_interest">Interés Ganado</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200/80 py-5 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+        <p class="font-semibold text-slate-500">Banco Salvatierra • Family Financial Portal</p>
+        <p data-i18n="footer_note">Ahorro inteligente, Fondo de Emergencia ($50 USD) e Interés Mensual Automático.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                -->
+  <!-- ===================================================================== -->
+
+  <!-- MODAL 1: ADD / EDIT TRANSACTION (DEPOSIT / WITHDRAWAL / FX / ADJUSTMENT) -->
+  <div id="modal-transaction" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span id="modal-tx-icon-wrap" class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+            <i id="modal-tx-icon" data-lucide="plus-circle" class="w-4 h-4"></i>
+          </span>
+          <h3 id="modal-tx-heading" class="text-lg font-extrabold text-slate-900" data-i18n="modal_tx_title">Registrar Movimiento</h3>
+        </div>
+        <button onclick="closeModal('modal-transaction')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitTransactionForm(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="tx-edit-id" value="" />
+        <input type="hidden" id="tx-edit-scope" value="2026" />
+        <input type="hidden" id="tx-edit-original-kid" value="" />
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_account">Cuenta</label>
+            <select id="tx-kid" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold bg-slate-50">
+              <option value="ricardo">Ricardo</option>
+              <option value="sofia">Sofia</option>
+              <option value="fernanda">Fernanda</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_type">Tipo</label>
+            <select id="tx-type" onchange="handleTxTypeChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold bg-slate-50">
+              <option value="Deposito">Depósito (+)</option>
+              <option value="Retiro">Retiro (-)</option>
+              <option value="Pago">Pago (-)</option>
+              <option value="Multa">Multa (-)</option>
+              <option value="Deuda">Deuda (-)</option>
+              <option value="Cambio">Cambio de divisa (±)</option>
+              <option value="Interes">Interés (+)</option>
+              <option value="Saldo Inicial">Saldo Inicial</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Single-Currency Inputs (Used when Adding a standard entry) -->
+        <div id="tx-single-currency-fields" class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_currency">Moneda</label>
+            <select id="tx-currency" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold bg-slate-50">
+              <option value="USD">USD ($ Dólares)</option>
+              <option value="MXN">MXN ($ Pesos)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_amount">Monto</label>
+            <input type="number" step="0.01" id="tx-amount" placeholder="0.00" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-extrabold" />
+          </div>
+        </div>
+
+        <!-- Dual-Currency Inputs (Used when Editing or entering Cambio de divisa / exact signed amounts) -->
+        <div id="tx-dual-currency-fields" class="hidden space-y-2">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Monto USD ($)</label>
+              <input type="number" step="0.01" id="tx-usd-signed" placeholder="0.00" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-extrabold text-slate-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Monto MXN ($)</label>
+              <input type="number" step="0.01" id="tx-mxn-signed" placeholder="0.00" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-extrabold text-slate-900" />
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500" data-i18n="tx_signed_hint">Usa números positivos (+) para entradas y negativos (-) para salidas o retiros.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_date">Fecha</label>
+          <input type="date" required id="tx-date" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_desc">Descripción / Concepto</label>
+          <input type="text" required id="tx-desc" placeholder="Ej. Pago tareas, Domingo, Regalo..." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium" />
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-2">
+          <button type="button" id="btn-modal-delete-tx" onclick="deleteFromEditModal()" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btn_delete">Eliminar</span>
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeModal('modal-transaction')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer" data-i18n="btn_cancel">Cancelar</button>
+            <button type="submit" id="btn-modal-save-tx" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md cursor-pointer" data-i18n="btn_save_tx">Guardar Movimiento</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CURRENCY EXCHANGE (USD <-> MXN) -->
+  <div id="modal-fx" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+            <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+          </span>
+          <h3 class="text-lg font-extrabold text-slate-900" data-i18n="fx_modal_title">Cambio de Divisa (USD ↔ MXN)</h3>
+        </div>
+        <button onclick="closeModal('modal-fx')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitFxTransaction(event)" class="space-y-4 mt-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_account">Cuenta</label>
+            <select id="fx-kid" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold bg-slate-50">
+              <option value="ricardo">Ricardo</option>
+              <option value="sofia">Sofia</option>
+              <option value="fernanda">Fernanda</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_direction">Dirección</label>
+            <select id="fx-direction" onchange="updateFxPreview()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold bg-slate-50">
+              <option value="MXN_TO_USD">MXN → USD (Comprar USD)</option>
+              <option value="USD_TO_MXN">USD → MXN (Cambiar a Pesos)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label id="fx-amount-label" class="block text-xs font-bold text-slate-600 mb-1">Monto origen (MXN)</label>
+            <input type="number" step="0.01" min="0.01" required id="fx-amount" value="500" oninput="updateFxPreview()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-extrabold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_fx_rate">Tipo de Cambio (MXP/USD)</label>
+            <input type="number" step="0.01" min="1" required id="fx-rate" value="20.15" oninput="updateFxPreview()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-extrabold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_date">Fecha</label>
+          <input type="date" required id="fx-date" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium" />
+        </div>
+
+        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100 text-center">
+          <p class="text-xs font-semibold text-indigo-700" data-i18n="fx_result_preview">Resultado de la conversión:</p>
+          <p id="fx-preview-text" class="text-lg font-extrabold text-indigo-950 mt-1">$500.00 MXN → +$24.81 USD</p>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-fx')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer" data-i18n="btn_cancel">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md cursor-pointer" data-i18n="btn_execute_fx">Registrar Cambio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: VARIABLE INTEREST RATE CONFIGURATION & AUDIT LOG -->
+  <div id="modal-rate" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+            <i data-lucide="percent" class="w-4 h-4"></i>
+          </span>
+          <h3 class="text-lg font-extrabold text-slate-900" data-i18n="rate_modal_title">Configurar Tasa de Interés Variable</h3>
+        </div>
+        <button onclick="closeModal('modal-rate')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitNewInterestRate(event)" class="space-y-4 mt-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_new_apy">Nueva Tasa Anual (APY %)</label>
+            <input type="number" step="0.1" min="0" max="100" required id="new-rate-apy" value="6.0" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-base font-extrabold text-indigo-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_effective_from">Vigente Desde</label>
+            <input type="date" required id="new-rate-date" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="lbl_rate_note">Motivo / Nota para el Historial</label>
+          <input type="text" required id="new-rate-note" placeholder="Ej. Premio por buenas calificaciones / Ajuste anual" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-medium" />
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200/70 text-[11px] text-amber-900 leading-relaxed" data-i18n="rate_modal_hint">
+          Este cambio quedará guardado permanentemente en la <strong>Bitácora de Tasas</strong>. Los meses anteriores conservarán la tasa histórica vigente en su momento, y los nuevos meses usarán esta tasa automáticamente.
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-rate')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer" data-i18n="btn_cancel">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-md cursor-pointer" data-i18n="btn_save_rate">Guardar Nueva Tasa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: PIN / BANKER MODE UNLOCK -->
+  <div id="modal-pin" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center mx-auto mb-3 shadow-md">
+        <i data-lucide="key-round" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900" data-i18n="pin_title">Modo Banco (Papá)</h3>
+      <p class="text-xs text-slate-500 mt-1" data-i18n="pin_desc">Ingresa el PIN de administrador para registrar movimientos o modificar tasas (PIN por defecto: <strong>1234</strong>).</p>
+      <form onsubmit="verifyPin(event)" class="mt-4 space-y-3">
+        <input type="password" inputmode="numeric" maxlength="6" id="pin-input" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-extrabold py-3 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('modal-pin')" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer" data-i18n="btn_cancel">Cancelar</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 cursor-pointer" data-i18n="btn_unlock">Desbloquear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: CONFIRMATION DIALOG -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <h3 id="confirm-title" class="text-lg font-extrabold text-slate-900">¿Estás seguro?</h3>
+      <p id="confirm-message" class="text-xs text-slate-500 mt-1.5 leading-relaxed">Esta acción modificará los registros actuales.</p>
+      <div class="flex gap-2 mt-5">
+        <button onclick="closeModal('modal-confirm')" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer" data-i18n="btn_cancel">Cancelar</button>
+        <button id="confirm-yes-btn" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 cursor-pointer">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & EXACT HISTORICAL DATA FROM BANCO SALVATIERRA.XLSX
+    // =========================================================================
+    const EMERGENCY_FUND_USD = 50.00;
+    const STORAGE_KEY = 'banco_salvatierra_v2_adb';
+    const BANKER_PIN = '1234';
+
+    const INITIAL_RATE_HISTORY = [
+      {
+        id: 'rate-init-2025',
+        effectiveDate: '2025-01-01',
+        ratePercent: 5.0,
+        changedBy: 'Papá (Admin)',
+        note: 'Tasa base inicial Banco Salvatierra (5.0% APY)'
+      }
+    ];
+
+    const INITIAL_DATA = {
+      ricardo: {
+        name: 'Ricardo',
+        theme: 'blue',
+        emergencyFund: 50.00,
+        transactions2026: [
+          { id: 'r26-01', date: '2026-01-01', type: 'Saldo Inicial', desc: 'Saldo 2025', usd: 86.12, mxn: 500.00 },
+          { id: 'r26-02', date: '2026-02-15', type: 'Deposito', desc: 'Cacas de Enero y 15 Feb', usd: 20.00, mxn: 0 },
+          { id: 'r26-03', date: '2026-02-15', type: 'Retiro', desc: 'Pago Control remoto', usd: -7.50, mxn: 0 },
+          { id: 'r26-04', date: '2026-02-15', type: 'Retiro', desc: 'Googles', usd: -5.00, mxn: 0 },
+          { id: 'r26-05', date: '2026-02-15', type: 'Retiro', desc: 'Iglesia', usd: -1.00, mxn: 0 },
+          { id: 'r26-06', date: '2026-04-06', type: 'Deposito', desc: 'Nina Esme Cumple', usd: 0, mxn: 1000.00 },
+          { id: 'r26-07', date: '2026-04-07', type: 'Deposito', desc: 'Pago Cacas', usd: 25.00, mxn: 0 },
+          { id: 'r26-08', date: '2026-05-03', type: 'Deposito', desc: 'pago cacas y jardin', usd: 26.00, mxn: 0 },
+          { id: 'r26-09', date: '2026-06-12', type: 'Deposito', desc: 'Pago clases', usd: 300.00, mxn: 0 },
+          { id: 'r26-10', date: '2026-07-12', type: 'Retiro', desc: 'multa', usd: -35.00, mxn: 0 },
+          { id: 'r26-11', date: '2026-07-22', type: 'Retiro', desc: 'Pintura', usd: -75.00, mxn: 0 },
+          { id: 'r26-12', date: '2026-08-25', type: 'Retiro', desc: 'multa', usd: -35.00, mxn: 0 },
+          { id: 'r26-13', date: '2026-10-01', type: 'Retiro', desc: 'Celular', usd: -90.00, mxn: 0 },
+          { id: 'r26-14', date: '2026-10-20', type: 'Retiro', desc: 'Horno de Microndas', usd: -50.00, mxn: 0 },
+          { id: 'r26-15', date: '2026-11-01', type: 'Deposito', desc: 'Cacas Agost a Oct', usd: 20.00, mxn: 0 },
+          { id: 'r26-16', date: '2026-11-26', type: 'Deposito', desc: 'Efectivo Deposito', usd: 0, mxn: 720.00 }
+        ],
+        transactions2025: [
+          { id: 'r25-01', date: '2024-12-15', type: 'Deposito', desc: 'Tarjeta de Regalo de cumpleanos', usd: 50.0, mxn: 0.0 },
+          { id: 'r25-02', date: '2024-12-15', type: 'Deposito', desc: 'Regalos de Navidad Edgar y Clau', usd: 30.0, mxn: 0.0 },
+          { id: 'r25-03', date: '2024-12-15', type: 'Deposito', desc: 'Deposito en Efectivo', usd: 10.0, mxn: 0.0 },
+          { id: 'r25-04', date: '2024-12-15', type: 'Deposito', desc: 'Abuelo Richard en Nov', usd: 0.0, mxn: 500.0 },
+          { id: 'r25-05', date: '2024-12-15', type: 'Deposito', desc: 'Padrino Hugo', usd: 0.0, mxn: 500.0 },
+          { id: 'r25-06', date: '2024-12-15', type: 'Deposito', desc: 'Nina Quetita', usd: 0.0, mxn: 500.0 },
+          { id: 'r25-07', date: '2024-12-15', type: 'Retiro', desc: 'Comida Animales', usd: 0.0, mxn: -200.0 },
+          { id: 'r25-08', date: '2024-12-15', type: 'Cambio', desc: 'Cambio de divisa (TC 20.12)', usd: 0.0, mxn: -1300.0 },
+          { id: 'r25-09', date: '2024-12-15', type: 'Cambio', desc: 'Cambio de divisa (TC 20.12)', usd: 64.62, mxn: 0.0 },
+          { id: 'r25-10', date: '2024-12-24', type: 'Deposito', desc: 'Deposito abuelo', usd: 0.0, mxn: 200.0 },
+          { id: 'r25-11', date: '2024-12-31', type: 'Deposito', desc: 'Alcancia', usd: 0.0, mxn: 400.0 },
+          { id: 'r25-12', date: '2025-01-03', type: 'Deposito', desc: 'pago caca', usd: 5.0, mxn: 0.0 },
+          { id: 'r25-13', date: '2025-01-03', type: 'Retiro', desc: 'Boleto Disneyland', usd: -120.0, mxn: 0.0 },
+          { id: 'r25-14', date: '2025-01-17', type: 'Deposito', desc: 'Trabajo', usd: 2.5, mxn: 0.0 },
+          { id: 'r25-15', date: '2025-01-19', type: 'Deposito', desc: 'niñero', usd: 2.0, mxn: 0.0 },
+          { id: 'r25-16', date: '2025-02-01', type: 'Deposito', desc: 'Raton - Fer', usd: 19.0, mxn: 0.0 },
+          { id: 'r25-17', date: '2025-02-23', type: 'Deposito', desc: 'Cacas y niñeros', usd: 20.0, mxn: 0.0 },
+          { id: 'r25-18', date: '2025-03-15', type: 'Deposito', desc: 'Cacas y niñeros', usd: 2.5, mxn: 0.0 },
+          { id: 'r25-19', date: '2025-04-08', type: 'Retiro', desc: 'Seaworld', usd: -70.0, mxn: 0.0 },
+          { id: 'r25-20', date: '2025-05-10', type: 'Retiro', desc: 'Chamarra', usd: -30.0, mxn: 0.0 },
+          { id: 'r25-21', date: '2025-05-10', type: 'Retiro', desc: 'camiseta', usd: -4.5, mxn: 0.0 },
+          { id: 'r25-22', date: '2025-05-20', type: 'Deposito', desc: 'cacas', usd: 10.0, mxn: 0.0 },
+          { id: 'r25-23', date: '2025-06-01', type: 'Deposito', desc: 'Deposito', usd: 25.0, mxn: 0.0 },
+          { id: 'r25-24', date: '2025-06-15', type: 'Multa', desc: 'multa', usd: -1.0, mxn: 0.0 },
+          { id: 'r25-25', date: '2025-07-01', type: 'Deposito', desc: 'Regalo Clau', usd: 100.0, mxn: 0.0 },
+          { id: 'r25-26', date: '2025-07-25', type: 'Deposito', desc: 'Deposito', usd: 0.0, mxn: 320.0 },
+          { id: 'r25-27', date: '2025-07-26', type: 'Deposito', desc: 'galletad', usd: 0.0, mxn: 50.0 },
+          { id: 'r25-28', date: '2025-07-26', type: 'Retiro', desc: 'Sofia regalo', usd: 0.0, mxn: -300.0 },
+          { id: 'r25-29', date: '2025-08-02', type: 'Deposito', desc: 'galletas', usd: 0.0, mxn: 50.0 },
+          { id: 'r25-30', date: '2025-08-17', type: 'Deposito', desc: 'dep', usd: 0.0, mxn: 40.0 },
+          { id: 'r25-31', date: '2025-09-01', type: 'Deposito', desc: 'Cacas', usd: 5.0, mxn: 0.0 },
+          { id: 'r25-32', date: '2025-09-03', type: 'Deposito', desc: 'Lavar banos', usd: 10.0, mxn: 0.0 },
+          { id: 'r25-33', date: '2025-09-07', type: 'Cambio', desc: 'Cambio de divisa', usd: 0.0, mxn: -760.0 },
+          { id: 'r25-34', date: '2025-09-07', type: 'Cambio', desc: 'Cambio de divisa', usd: 41.0, mxn: 0.0 },
+          { id: 'r25-35', date: '2025-11-09', type: 'Deposito', desc: 'Recoger Cacas', usd: 20.0, mxn: 0.0 },
+          { id: 'r25-36', date: '2025-11-09', type: 'Retiro', desc: 'Disney 120', usd: -120.0, mxn: 0.0 },
+          { id: 'r25-37', date: '2025-11-09', type: 'Multa', desc: 'Multas Bicicleta/Croquetas', usd: -10.0, mxn: 0.0 },
+          { id: 'r25-38', date: '2025-12-09', type: 'Retiro', desc: 'audifonos', usd: -30.0, mxn: 0.0 },
+          { id: 'r25-39', date: '2025-12-09', type: 'Multa', desc: 'multa', usd: -15.0, mxn: 0.0 },
+          { id: 'r25-40', date: '2025-12-12', type: 'Deposito', desc: 'regalo ricardo', usd: 50.0, mxn: 0.0 },
+          { id: 'r25-41', date: '2025-12-25', type: 'Deposito', desc: 'abuelo', usd: 0.0, mxn: 500.0 },
+          { id: 'r25-42', date: '2025-12-25', type: 'Deposito', desc: 'regalo abuela', usd: 20.0, mxn: 0.0 },
+          { id: 'r25-43', date: '2026-02-15', type: 'Deposito', desc: 'Cacas de Enero y 15 Feb', usd: 20.0, mxn: 0.0 },
+          { id: 'r25-44', date: '2026-02-15', type: 'Retiro', desc: 'Pago Control remoto', usd: -7.5, mxn: 0.0 },
+          { id: 'r25-45', date: '2026-02-15', type: 'Retiro', desc: 'Googles', usd: -5.0, mxn: 0.0 }
+        ]
+      },
+      sofia: {
+        name: 'Sofia',
+        theme: 'emerald',
+        emergencyFund: 50.00,
+        transactions: [
+          { id: 's-01', date: '2024-12-15', type: 'Deposito', desc: 'Abuelo Richard en Nov', usd: 0.0, mxn: 500.0 },
+          { id: 's-02', date: '2024-12-15', type: 'Deposito', desc: 'Tio Tono', usd: 0.0, mxn: 500.0 },
+          { id: 's-03', date: '2024-12-15', type: 'Deposito', desc: 'Deposito en efectivo', usd: 20.0, mxn: 0.0 },
+          { id: 's-04', date: '2024-12-15', type: 'Retiro', desc: 'Juguete', usd: -10.0, mxn: 0.0 },
+          { id: 's-05', date: '2024-12-15', type: 'Cambio', desc: 'Cambio de divisa (TC 20.12)', usd: 0.0, mxn: -1000.0 },
+          { id: 's-06', date: '2024-12-15', type: 'Cambio', desc: 'Cambio de divisa (TC 20.12)', usd: 49.7, mxn: 0.0 },
+          { id: 's-07', date: '2024-12-15', type: 'Deposito', desc: 'Deposito en efectivo', usd: 40.0, mxn: 0.0 },
+          { id: 's-08', date: '2024-12-24', type: 'Deposito', desc: 'Deposito abuelo', usd: 0.0, mxn: 200.0 },
+          { id: 's-09', date: '2025-01-07', type: 'Deposito', desc: 'Calcomanias', usd: 10.0, mxn: 0.0 },
+          { id: 's-10', date: '2025-01-08', type: 'Deposito', desc: 'deposito', usd: 0.0, mxn: 50.0 },
+          { id: 's-11', date: '2025-01-17', type: 'Deposito', desc: 'Pago garage', usd: 2.5, mxn: 0.0 },
+          { id: 's-12', date: '2025-01-19', type: 'Deposito', desc: 'niñera', usd: 8.0, mxn: 0.0 },
+          { id: 's-13', date: '2025-01-20', type: 'Retiro', desc: 'Pago boleto de dis', usd: -120.0, mxn: 0.0 },
+          { id: 's-14', date: '2025-01-31', type: 'Cambio', desc: 'Cambio de divisa (TC 20.67)', usd: 0.0, mxn: -250.0 },
+          { id: 's-15', date: '2025-01-31', type: 'Cambio', desc: 'Cambio de divisa (TC 20.67)', usd: 12.09, mxn: 0.0 },
+          { id: 's-16', date: '2025-01-31', type: 'Deposito', desc: 'Dinero LA', usd: 15.0, mxn: 0.0 },
+          { id: 's-17', date: '2025-02-01', type: 'Deposito', desc: 'limpieza garage', usd: 5.0, mxn: 0.0 },
+          { id: 's-18', date: '2025-02-09', type: 'Deposito', desc: 'limpieza garage', usd: 5.0, mxn: 0.0 },
+          { id: 's-19', date: '2025-02-16', type: 'Deposito', desc: 'limpieza garage', usd: 5.0, mxn: 0.0 },
+          { id: 's-20', date: '2025-02-17', type: 'Deposito', desc: 'Disney saving', usd: 16.0, mxn: 0.0 },
+          { id: 's-21', date: '2025-02-23', type: 'Deposito', desc: 'limpieza garage', usd: 5.0, mxn: 0.0 },
+          { id: 's-22', date: '2025-03-15', type: 'Deposito', desc: 'limpieza garage', usd: 5.0, mxn: 0.0 },
+          { id: 's-23', date: '2025-04-06', type: 'Deposito', desc: 'limpieza garage', usd: 5.0, mxn: 0.0 },
+          { id: 's-24', date: '2025-04-06', type: 'Retiro', desc: 'pago seaworld', usd: -67.0, mxn: 0.0 },
+          { id: 's-25', date: '2025-05-15', type: 'Retiro', desc: 'camiseta klinex', usd: -8.5, mxn: 0.0 },
+          { id: 's-26', date: '2025-06-01', type: 'Deposito', desc: 'limpieza garage', usd: 10.0, mxn: 0.0 },
+          { id: 's-27', date: '2025-06-15', type: 'Deposito', desc: 'dep', usd: 19.0, mxn: 0.0 },
+          { id: 's-28', date: '2025-07-20', type: 'Deposito', desc: 'Deposito efectivo', usd: 0.0, mxn: 300.0 },
+          { id: 's-29', date: '2025-07-24', type: 'Deposito', desc: 'abuelo', usd: 100.0, mxn: 0.0 },
+          { id: 's-30', date: '2025-07-24', type: 'Deposito', desc: 'ricardito regalo', usd: 0.0, mxn: 300.0 },
+          { id: 's-31', date: '2025-07-25', type: 'Deposito', desc: 'Deposito', usd: 0.0, mxn: 150.0 },
+          { id: 's-32', date: '2025-08-02', type: 'Deposito', desc: 'Galletas', usd: 0.0, mxn: 70.0 },
+          { id: 's-33', date: '2025-08-23', type: 'Retiro', desc: 'sol de jan', usd: -35.0, mxn: 0.0 },
+          { id: 's-34', date: '2025-08-31', type: 'Deposito', desc: 'Deposito', usd: 5.0, mxn: 0.0 },
+          { id: 's-35', date: '2025-09-01', type: 'Deposito', desc: 'Garage / Limpieza', usd: 23.0, mxn: 0.0 },
+          { id: 's-36', date: '2025-09-07', type: 'Cambio', desc: 'Tipo de Cambio', usd: 0.0, mxn: -820.0 },
+          { id: 's-37', date: '2025-09-07', type: 'Cambio', desc: 'Tipo de Cambio', usd: 44.0, mxn: 0.0 },
+          { id: 's-38', date: '2025-11-05', type: 'Retiro', desc: 'Dentista', usd: -500.0, mxn: 0.0 },
+          { id: 's-39', date: '2025-11-09', type: 'Deposito', desc: 'Garage / Limpieza', usd: 20.0, mxn: 0.0 },
+          { id: 's-40', date: '2025-11-09', type: 'Deposito', desc: 'Accidentes de Maple', usd: 10.0, mxn: 0.0 },
+          { id: 's-41', date: '2025-11-09', type: 'Retiro', desc: 'Pago Disney 120', usd: -120.0, mxn: 0.0 },
+          { id: 's-42', date: '2025-12-25', type: 'Deposito', desc: 'abuelos', usd: 0.0, mxn: 500.0 },
+          { id: 's-43', date: '2025-12-25', type: 'Deposito', desc: 'regalo abuelo r', usd: 50.0, mxn: 0.0 },
+          { id: 's-44', date: '2025-12-25', type: 'Deposito', desc: 'regalo abuela', usd: 20.0, mxn: 0.0 },
+          { id: 's-45', date: '2025-12-25', type: 'Deposito', desc: 'Clau', usd: 100.0, mxn: 0.0 },
+          { id: 's-46', date: '2026-02-15', type: 'Deposito', desc: 'Garage Enero y Feb', usd: 20.0, mxn: 0.0 },
+          { id: 's-47', date: '2026-04-04', type: 'Deposito', desc: 'garage marzo al 4 de abril', usd: 20.0, mxn: 0.0 },
+          { id: 's-48', date: '2026-06-11', type: 'Deposito', desc: 'Calificaciones', usd: 300.0, mxn: 0.0 },
+          { id: 's-49', date: '2026-07-22', type: 'Deposito', desc: 'Dinero cumple (Clau Edgar)', usd: 115.0, mxn: 0.0 },
+          { id: 's-50', date: '2026-07-22', type: 'Multa', desc: 'Multa', usd: -35.0, mxn: 0.0 },
+          { id: 's-51', date: '2026-08-01', type: 'Retiro', desc: 'Audifonos Owala', usd: -60.0, mxn: 0.0 },
+          { id: 's-52', date: '2026-10-01', type: 'Retiro', desc: 'Celular', usd: -180.0, mxn: 0.0 },
+          { id: 's-53', date: '2026-11-01', type: 'Deposito', desc: 'Garage', usd: 20.0, mxn: 0.0 },
+          { id: 's-54', date: '2026-11-01', type: 'Deposito', desc: 'Cumple Nina Esme', usd: 0.0, mxn: 1000.0 },
+          { id: 's-55', date: '2026-11-01', type: 'Cambio', desc: 'Cambio MXN to USD', usd: 76.15, mxn: -1500.0 }
+        ]
+      },
+      fernanda: {
+        name: 'Fernanda',
+        theme: 'amber',
+        emergencyFund: 50.00,
+        transactions: [
+          { id: 'f-01', date: '2025-01-02', type: 'Deposito', desc: 'Loteria y abuelo', usd: 0.0, mxn: 150.0 },
+          { id: 'f-02', date: '2025-02-01', type: 'Deposito', desc: 'Ricardo', usd: 1.0, mxn: 0.0 },
+          { id: 'f-03', date: '2025-09-03', type: 'Deposito', desc: 'Limpieza', usd: 2.0, mxn: 0.0 },
+          { id: 'f-04', date: '2025-12-25', type: 'Deposito', desc: 'abuelo', usd: 0.0, mxn: 700.0 },
+          { id: 'f-05', date: '2025-12-25', type: 'Deposito', desc: 'abuelos nav', usd: 75.0, mxn: 0.0 }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. INTERNATIONALIZATION (ES / EN)
+    // =========================================================================
+    const I18N = {
+      es: {
+        picker_sub: 'Portal de Banca Familiar',
+        picker_badge: 'Acceso Individual por Usuario',
+        picker_title: '¿Quién entra al banco hoy?',
+        picker_desc: 'Selecciona tu perfil personal para ver tus ahorros, movimientos e intereses ganados cada mes.',
+        picker_kid_desc: 'Mi cuenta personal, movimientos e intereses',
+        picker_enter: 'Entrar a mi portal',
+        picker_admin_title: 'Admin • Papá',
+        picker_admin_desc: 'Vista global, registrar movimientos y configurar tasas de interés',
+        picker_admin_enter: 'Vista General & Banco',
+        bookmark_tip: 'Tip para favoritos: Abre enlaces directos por usuario (?user=ricardo, ?user=sofia, ?user=fernanda).',
+        btn_copy_links: 'Copiar enlace Ricardo',
+        btn_switch_user: 'Cambiar Usuario',
+        menu_excel_title: 'Excel & Respaldo',
+        menu_excel_sub: 'Sincroniza con Banco Salvatierra.xlsx',
+        btn_export_xlsx: 'Descargar Excel (.xlsx)',
+        btn_import_xlsx: 'Importar Excel (.xlsx)',
+        btn_reset_data: 'Restaurar Datos Originales',
+        banker_mode: 'Modo Banco',
+        banker_unlocked: 'Banco Abierto',
+        banker_active: 'Modo Banco Activo (Papá)',
+        banker_hint: 'Registra movimientos, cambia divisas o ajusta la tasa variable de interés.',
+        btn_new_deposit: '+ Depósito',
+        btn_new_withdrawal: '- Retiro / Pago',
+        btn_add_entry: '+ Nuevo Movimiento',
+        btn_fx: 'Cambio USD ↔ MXN',
+        btn_change_rate: 'Cambiar Tasa Interés',
+        admin_hero_badge: 'Consola Administrativa • Banco Salvatierra',
+        admin_hero_title: 'Resumen Consolidado Familiar',
+        admin_hero_desc: 'Supervisa los saldos totales en custodia, el cumplimiento del Fondo de Emergencia ($50 USD) y el cálculo automático mensual de intereses sobre saldo promedio.',
+        total_family_usd: 'Total Bóveda USD',
+        total_family_mxn: 'Total Bóveda MXN',
+        accounts_heading: 'Cuentas Individuales',
+        recent_family_activity: 'Últimos Movimientos de la Familia',
+        recent_family_sub: 'Las 10 transacciones más recientes en todas las cuentas',
+        emergency_rule_badge: 'Regla Emergencia: $50.00 USD',
+        col_kid: 'Cuenta',
+        col_date: 'Fecha',
+        col_type: 'Tipo',
+        col_desc: 'Descripción',
+        col_amount: 'Monto',
+        col_bal_usd: 'Saldo USD',
+        col_bal_mxn: 'Saldo MXN',
+        btn_share_portal: 'Mi Enlace',
+        scope_2026: 'Activo 2026',
+        scope_2025: 'Archivo 2025 (45)',
+        card_total_usd: 'Saldo Total USD',
+        card_usd_sub: 'Dólares en tu cuenta',
+        card_avail_usd: 'Disponible para Usar',
+        card_total_mxn: 'Saldo Pesos MXN',
+        card_mxn_sub: 'Pesos mexicanos (MXP)',
+        card_interest: 'Intereses Ganados',
+        emergency_bar_title: 'Tu Fondo de Emergencia ($50.00 USD)',
+        emergency_caption: 'Meta mínima intocable: $50.00 USD',
+        ledger_title: 'Historial de Movimientos',
+        filter_all: 'Todos los tipos',
+        filter_deposits: 'Depósitos (+)',
+        filter_withdrawals: 'Retiros / Pagos (-)',
+        filter_interest: 'Intereses Ganados',
+        filter_fx: 'Cambio Divisa',
+        rate_card_badge: 'Tasa Variable Vigente',
+        auto_on_label: 'Auto-Mensual Activo',
+        btn_modify_rate: 'Modificar Tasa / Registrar Cambio',
+        btn_recalc_interest: 'Recalcular Meses',
+        rate_history_title: 'Historial de Tasas de Interés (Bitácora)',
+        rate_history_sub: 'Registro histórico de cada cambio de tasa aplicable a los cálculos mensuales',
+        col_effective_date: 'Vigente Desde',
+        col_rate: 'Tasa Anual',
+        col_monthly_eq: 'Equiv. Mensual',
+        col_note: 'Motivo / Nota',
+        adb_table_title: 'Cálculo Mensual por Saldo Promedio Diario (ADB)',
+        adb_table_sub: 'Desglose mes a mes del saldo promedio diario, tasa vigente del periodo e interés acreditado automáticamente.',
+        all_kids_opt: 'Todas las cuentas (Admin)',
+        col_month: 'Mes',
+        col_adb_usd: 'Saldo Prom. USD',
+        col_adb_mxn: 'Saldo Prom. MXN',
+        col_rate_applied: 'Tasa Aplicada',
+        col_int_usd: '+Interés USD',
+        col_int_mxn: '+Interés MXN',
+        col_status: 'Estado',
+        sim_badge: 'Magia del Interés Compuesto',
+        sim_title: 'Simulador de Ahorro e Intereses',
+        sim_desc: 'Descubre cuánto dinero extra ganarás si mantienes tu dinero ahorrado sin gastarlo.',
+        sim_select_kid: 'Cuenta',
+        sim_monthly_deposit: 'Ahorro extra al mes (USD)',
+        sim_apy: 'Tasa de Interés Anual (APY)',
+        sim_months: 'Tiempo ahorrando',
+        btn_cancel: 'Cancelar',
+        btn_save_tx: 'Guardar Movimiento',
+        btn_update_tx: 'Actualizar Movimiento',
+        btn_delete: 'Eliminar',
+        modal_tx_title: 'Registrar Movimiento',
+        modal_tx_edit_title: 'Editar Movimiento',
+        tx_signed_hint: 'Usa números positivos (+) para entradas y negativos (-) para salidas o retiros.',
+        status_protected: 'Emergencia Protegida ($50)',
+        status_dipped: '⚠️ Usó Fondo de Emergencia',
+        avail_ok: 'Libre para gastar (sobre $50)',
+        avail_low: 'Faltan $X para cubrir los $50'
+      },
+      en: {
+        picker_sub: 'Family Banking Portal',
+        picker_badge: 'Individual User Portals',
+        picker_title: 'Who is logging in today?',
+        picker_desc: 'Select your personal profile to check your savings, transactions, and monthly interest earned.',
+        picker_kid_desc: 'My personal account, ledger & monthly interest',
+        picker_enter: 'Open my portal',
+        picker_admin_title: 'Admin • Dad',
+        picker_admin_desc: 'Global family view, post transactions & manage variable interest rates',
+        picker_admin_enter: 'Global View & Bank',
+        bookmark_tip: 'Bookmark tip: Open direct links per user (?user=ricardo, ?user=sofia, ?user=fernanda).',
+        btn_copy_links: 'Copy Ricardo Link',
+        btn_switch_user: 'Switch User',
+        menu_excel_title: 'Excel & Backup',
+        menu_excel_sub: 'Sync with Banco Salvatierra.xlsx',
+        btn_export_xlsx: 'Download Excel (.xlsx)',
+        btn_import_xlsx: 'Import Excel (.xlsx)',
+        btn_reset_data: 'Restore Original Data',
+        banker_mode: 'Banker Mode',
+        banker_unlocked: 'Banker Open',
+        banker_active: 'Banker Mode Active (Dad)',
+        banker_hint: 'Post deposits/withdrawals, exchange currency, or update the variable interest rate.',
+        btn_new_deposit: '+ Deposit',
+        btn_new_withdrawal: '- Withdrawal',
+        btn_add_entry: '+ New Entry',
+        btn_fx: 'USD ↔ MXN Exchange',
+        btn_change_rate: 'Change Interest Rate',
+        admin_hero_badge: 'Admin Console • Banco Salvatierra',
+        admin_hero_title: 'Consolidated Family Overview',
+        admin_hero_desc: 'Monitor total family balances in custody, $50 USD Emergency Fund compliance, and automated monthly average daily balance interest.',
+        total_family_usd: 'Total Vault USD',
+        total_family_mxn: 'Total Vault MXN',
+        accounts_heading: 'Individual Accounts',
+        recent_family_activity: 'Recent Family Activity',
+        recent_family_sub: 'Latest 10 transactions across all accounts',
+        emergency_rule_badge: 'Emergency Rule: $50.00 USD',
+        col_kid: 'Account',
+        col_date: 'Date',
+        col_type: 'Type',
+        col_desc: 'Description',
+        col_amount: 'Amount',
+        col_bal_usd: 'USD Bal',
+        col_bal_mxn: 'MXN Bal',
+        btn_share_portal: 'My Link',
+        scope_2026: 'Active 2026',
+        scope_2025: '2025 Archive (45)',
+        card_total_usd: 'Total USD Balance',
+        card_usd_sub: 'US Dollars in account',
+        card_avail_usd: 'Available to Spend',
+        card_total_mxn: 'Total MXN Balance',
+        card_mxn_sub: 'Mexican Pesos (MXP)',
+        card_interest: 'Interest Earned',
+        emergency_bar_title: 'Your Emergency Fund Cushion ($50.00 USD)',
+        emergency_caption: 'Untouchable minimum cushion: $50.00 USD',
+        ledger_title: 'Transaction History',
+        filter_all: 'All types',
+        filter_deposits: 'Deposits (+)',
+        filter_withdrawals: 'Withdrawals (-)',
+        filter_interest: 'Interest Earned',
+        filter_fx: 'Currency Exchange',
+        rate_card_badge: 'Active Variable Rate',
+        auto_on_label: 'Monthly Auto-Post Active',
+        btn_modify_rate: 'Change Rate / Log Update',
+        btn_recalc_interest: 'Recalculate Months',
+        rate_history_title: 'Interest Rate Audit Log',
+        rate_history_sub: 'Permanent record of every rate change applied to monthly interest calculations',
+        col_effective_date: 'Effective Date',
+        col_rate: 'Annual Rate',
+        col_monthly_eq: 'Monthly Eq.',
+        col_note: 'Reason / Note',
+        adb_table_title: 'Monthly Average Daily Balance (ADB) Interest Breakdown',
+        adb_table_sub: 'Month-by-month breakdown of daily average balance, historical rate applied, and auto-credited interest.',
+        all_kids_opt: 'All Accounts (Admin)',
+        col_month: 'Month',
+        col_adb_usd: 'Avg Daily USD',
+        col_adb_mxn: 'Avg Daily MXN',
+        col_rate_applied: 'Rate Applied',
+        col_int_usd: '+Interest USD',
+        col_int_mxn: '+Interest MXN',
+        col_status: 'Status',
+        sim_badge: 'Magic of Compound Interest',
+        sim_title: 'Savings & Interest Simulator',
+        sim_desc: 'See how much free bonus money you earn by keeping your money saved instead of spending it.',
+        sim_select_kid: 'Account',
+        sim_monthly_deposit: 'Extra monthly savings (USD)',
+        sim_apy: 'Annual Interest Rate (APY)',
+        sim_months: 'Saving duration',
+        btn_cancel: 'Cancel',
+        btn_save_tx: 'Save Entry',
+        btn_update_tx: 'Update Entry',
+        btn_delete: 'Delete',
+        modal_tx_title: 'Add Entry',
+        modal_tx_edit_title: 'Edit Entry',
+        tx_signed_hint: 'Use positive (+) numbers for deposits/inflows and negative (-) numbers for withdrawals/outflows.',
+        status_protected: 'Emergency Protected ($50)',
+        status_dipped: '⚠️ Dipped into $50 Emergency Fund',
+        avail_ok: 'Safe to spend (above $50)',
+        avail_low: 'Need $X more to restore $50'
+      }
+    };
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & URL ROUTING
+    // =========================================================================
+    let state = {
+      lang: 'es',
+      activeUser: null,       // null (picker) | 'admin' | 'ricardo' | 'sofia' | 'fernanda'
+      subTab: 'main',         // 'main' | 'interest' | 'simulator' | 'ricardo' | 'sofia' | 'fernanda' (when admin)
+      ricardoScope: '2026',   // '2026' | '2025'
+      isBankerUnlocked: false,
+      data: null,
+      rateHistory: null,
+      adbRecords: []          // Computed monthly ADB audit log
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.data = parsed.data || JSON.parse(JSON.stringify(INITIAL_DATA));
+          state.rateHistory = parsed.rateHistory && parsed.rateHistory.length
+            ? parsed.rateHistory
+            : JSON.parse(JSON.stringify(INITIAL_RATE_HISTORY));
+        } else {
+          state.data = JSON.parse(JSON.stringify(INITIAL_DATA));
+          state.rateHistory = JSON.parse(JSON.stringify(INITIAL_RATE_HISTORY));
+        }
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        state.data = JSON.parse(JSON.stringify(INITIAL_DATA));
+        state.rateHistory = JSON.parse(JSON.stringify(INITIAL_RATE_HISTORY));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          data: state.data,
+          rateHistory: state.rateHistory
+        }));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 4. AUTOMATED MONTHLY AVERAGE DAILY BALANCE (ADB) INTEREST ENGINE
+    // =========================================================================
+    /**
+     * Returns the applicable annual interest rate (%) on a given YYYY-MM-DD date
+     * by looking up the latest rateHistory entry with effectiveDate <= targetDate.
+     */
+    function getApplicableRateForDate(dateStr) {
+      const sorted = [...state.rateHistory].sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+      let active = sorted[0] || { ratePercent: 5.0, effectiveDate: '2025-01-01', note: 'Default' };
+      for (const entry of sorted) {
+        if (entry.effectiveDate <= dateStr) {
+          active = entry;
+        }
+      }
+      return active;
+    }
+
+    function getCurrentRateEntry() {
+      const sorted = [...state.rateHistory].sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+      return sorted[sorted.length - 1] || INITIAL_RATE_HISTORY[0];
+    }
+
+    /**
+     * Reconstructs exact day-by-day balances for a kid across every completed month
+     * from their first active ledger entry up to the last completed calendar month
+     * (e.g. Oct 2026, given current date Nov 29, 2026), computes Average Daily
+     * Balance (ADB) in USD & MXN, and auto-posts missing monthly interest rows.
+     */
+    function runMonthlyInterestAutomation(notify = false) {
+      const now = new Date();
+      // Last completed month: if today is Nov 29, 2026, last completed month is 2026-10
+      const lastCompletedYear = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+      const lastCompletedMonth = now.getMonth() === 0 ? 12 : now.getMonth(); // 1-12
+      const maxMonthKey = `${lastCompletedYear}-${String(lastCompletedMonth).padStart(2, '0')}`;
+
+      const kids = ['ricardo', 'sofia', 'fernanda'];
+      const allAdbRecords = [];
+      let newlyPostedCount = 0;
+
+      kids.forEach(kidKey => {
+        const list = getKidTransactions(kidKey, '2026');
+        // Remove any previously auto-generated interest rows so recalculations stay 100% clean & idempotent
+        const baseTxs = list.filter(t => !t.autoInterestMonth);
+        baseTxs.sort((a, b) => a.date.localeCompare(b.date));
+
+        if (baseTxs.length === 0) return;
+
+        // Determine start month from first transaction in this ledger
+        const firstDate = baseTxs[0].date;
+        let [curY, curM] = firstDate.slice(0, 7).split('-').map(Number);
+
+        // Working list including posted interest as we walk month by month (compounding!)
+        const workingTxs = [...baseTxs];
+
+        while (`${curY}-${String(curM).padStart(2, '0')}` <= maxMonthKey) {
+          const monthKey = `${curY}-${String(curM).padStart(2, '0')}`;
+          const daysInMonth = new Date(curY, curM, 0).getDate();
+          const monthStartStr = `${monthKey}-01`;
+          const monthEndStr = `${monthKey}-${String(daysInMonth).padStart(2, '0')}`;
+
+          // Compute day-by-day closing balance for each day 1..daysInMonth
+          let sumDailyUsd = 0;
+          let sumDailyMxn = 0;
+
+          for (let d = 1; d <= daysInMonth; d++) {
+            const dayStr = `${monthKey}-${String(d).padStart(2, '0')}`;
+            let balUsd = 0;
+            let balMxn = 0;
+            for (const tx of workingTxs) {
+              if (tx.date <= dayStr) {
+                balUsd += (Number(tx.usd) || 0);
+                balMxn += (Number(tx.mxn) || 0);
+              }
+            }
+            sumDailyUsd += Math.max(0, balUsd);
+            sumDailyMxn += Math.max(0, balMxn);
+          }
+
+          const adbUsd = Number((sumDailyUsd / daysInMonth).toFixed(2));
+          const adbMxn = Number((sumDailyMxn / daysInMonth).toFixed(2));
+
+          // Lookup historical rate effective at end of this month
+          const rateObj = getApplicableRateForDate(monthEndStr);
+          const apy = Number(rateObj.ratePercent) || 0;
+
+          // Monthly interest = ADB * (APY / 100) * (daysInMonth / 365)
+          const interestUsd = Number((adbUsd * (apy / 100) * (daysInMonth / 365)).toFixed(2));
+          const interestMxn = Number((adbMxn * (apy / 100) * (daysInMonth / 365)).toFixed(2));
+
+          if (interestUsd > 0 || interestMxn > 0) {
+            const txObj = {
+              id: `auto-int-${kidKey}-${monthKey}`,
+              autoInterestMonth: monthKey,
+              date: monthEndStr,
+              type: 'Interes',
+              desc: state.lang === 'es'
+                ? `Interés Mensual ${monthKey} (Prom: $${adbUsd.toFixed(2)} USD @ ${apy}%)`
+                : `Monthly Interest ${monthKey} (Avg: $${adbUsd.toFixed(2)} USD @ ${apy}%)`,
+              usd: interestUsd,
+              mxn: interestMxn
+            };
+            workingTxs.push(txObj);
+            newlyPostedCount++;
+
+            allAdbRecords.push({
+              monthKey,
+              kidKey,
+              kidName: state.data[kidKey].name,
+              daysInMonth,
+              adbUsd,
+              adbMxn,
+              ratePercent: apy,
+              rateNote: rateObj.note,
+              interestUsd,
+              interestMxn,
+              status: 'Posted'
+            });
+          }
+
+          // Advance to next month
+          curM++;
+          if (curM > 12) {
+            curM = 1;
+            curY++;
+          }
+        }
+
+        // Sort chronologically and commit back to ledger
+        workingTxs.sort((a, b) => a.date.localeCompare(b.date));
+        if (kidKey === 'ricardo') {
+          state.data.ricardo.transactions2026 = workingTxs;
+        } else {
+          state.data[kidKey].transactions = workingTxs;
+        }
+      });
+
+      state.adbRecords = allAdbRecords.sort((a, b) => b.monthKey.localeCompare(a.monthKey));
+      saveState();
+
+      if (notify) {
+        showToast(
+          state.lang === 'es'
+            ? `Intereses mensuales recalculados (${newlyPostedCount} periodos aplicados)`
+            : `Monthly interest recalculated (${newlyPostedCount} periods applied)`,
+          'success'
+        );
+        renderApp();
+      }
+    }
+
+    // =========================================================================
+    // 5. ACCOUNT SUMMARY & HELPER CALCULATIONS
+    // =========================================================================
+    function getKidTransactions(kidKey, scope = '2026') {
+      if (kidKey === 'ricardo') {
+        return scope === '2025' ? state.data.ricardo.transactions2025 : state.data.ricardo.transactions2026;
+      }
+      return state.data[kidKey].transactions;
+    }
+
+    function computeAccountSummary(kidKey, scope = '2026') {
+      const txs = [...getKidTransactions(kidKey, scope)].sort((a, b) => a.date.localeCompare(b.date));
+      let usd = 0;
+      let mxn = 0;
+      let interestUsd = 0;
+      let interestMxn = 0;
+
+      const enriched = txs.map(tx => {
+        usd = Number((usd + (Number(tx.usd) || 0)).toFixed(2));
+        mxn = Number((mxn + (Number(tx.mxn) || 0)).toFixed(2));
+        if (tx.type === 'Interes') {
+          interestUsd = Number((interestUsd + (Number(tx.usd) || 0)).toFixed(2));
+          interestMxn = Number((interestMxn + (Number(tx.mxn) || 0)).toFixed(2));
+        }
+        return {
+          ...tx,
+          runningUsd: usd,
+          runningMxn: mxn
+        };
+      });
+
+      const emergencyTarget = state.data[kidKey].emergencyFund || EMERGENCY_FUND_USD;
+      const availableUsd = Number((usd - emergencyTarget).toFixed(2));
+      const isEmergencySafe = usd >= emergencyTarget;
+
+      return {
+        usd,
+        mxn,
+        availableUsd,
+        isEmergencySafe,
+        emergencyTarget,
+        interestUsd,
+        interestMxn,
+        enrichedTransactions: enriched
+      };
+    }
+
+    function fmtMoney(val) {
+      const num = Number(val) || 0;
+      const abs = Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return num < 0 ? `-$${abs}` : `$${abs}`;
+    }
+
+    function fmtSigned(val) {
+      const num = Number(val) || 0;
+      if (num === 0) return '—';
+      const abs = Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return num > 0 ? `+$${abs}` : `-$${abs}`;
+    }
+
+    // =========================================================================
+    // 6. ROLE-BASED NAVIGATION & RENDERING
+    // =========================================================================
+    function enterUserPortal(userRole) {
+      state.activeUser = userRole;
+      state.subTab = 'main';
+
+      // Sync URL parameter cleanly without page reload
+      try {
+        const url = new URL(window.location);
+        url.searchParams.set('user', userRole);
+        window.history.replaceState({}, '', url);
+      } catch (e) {}
+
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showPortalPicker() {
+      state.activeUser = null;
+      try {
+        const url = new URL(window.location);
+        url.searchParams.delete('user');
+        window.history.replaceState({}, '', url);
+      } catch (e) {}
+      renderApp();
+    }
+
+    function setSubTab(tab) {
+      state.subTab = tab;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderApp() {
+      applyTranslations();
+
+      const pickerEl = document.getElementById('view-portal-picker');
+      const shellEl = document.getElementById('app-shell');
+
+      if (!state.activeUser) {
+        pickerEl.classList.remove('hidden');
+        shellEl.classList.add('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      pickerEl.classList.add('hidden');
+      shellEl.classList.remove('hidden');
+
+      const isAdmin = state.activeUser === 'admin';
+      const bankerBtn = document.getElementById('banker-toggle-btn');
+      const bankerToolbar = document.getElementById('banker-toolbar');
+      const portalBadge = document.getElementById('active-portal-badge');
+      const brandIcon = document.getElementById('header-brand-icon');
+
+      if (isAdmin) {
+        bankerBtn.classList.remove('hidden');
+        portalBadge.textContent = state.lang === 'es' ? 'Vista Admin • Papá' : 'Admin View • Dad';
+        portalBadge.className = 'text-[11px] font-bold text-amber-600 tracking-wide uppercase block mt-0.5';
+        brandIcon.className = 'w-10 h-10 rounded-2xl bg-slate-900 flex items-center justify-center text-amber-400 shadow-sm transition';
+        updateBankerToolbar();
+      } else {
+        bankerBtn.classList.add('hidden');
+        bankerToolbar.classList.add('hidden');
+        const kidInfo = state.data[state.activeUser];
+        portalBadge.textContent = state.lang === 'es' ? `Portal de ${kidInfo.name}` : `${kidInfo.name}'s Portal`;
+        const iconThemes = {
+          blue: 'from-blue-600 to-indigo-600',
+          emerald: 'from-emerald-500 to-teal-600',
+          amber: 'from-amber-500 to-orange-500'
+        };
+        brandIcon.className = `w-10 h-10 rounded-2xl bg-gradient-to-br ${iconThemes[kidInfo.theme]} flex items-center justify-center text-white shadow-sm transition`;
+      }
+
+      renderContextualSubnav();
+
+      // Hide all 4 main content sections first
+      document.getElementById('section-admin-overview').classList.add('hidden');
+      document.getElementById('section-kid-ledger').classList.add('hidden');
+      document.getElementById('section-interest-engine').classList.add('hidden');
+      document.getElementById('section-simulator').classList.add('hidden');
+
+      if (isAdmin) {
+        if (state.subTab === 'main') {
+          document.getElementById('section-admin-overview').classList.remove('hidden');
+          renderAdminOverview();
+        } else if (['ricardo', 'sofia', 'fernanda'].includes(state.subTab)) {
+          document.getElementById('section-kid-ledger').classList.remove('hidden');
+          renderKidLedgerView(state.subTab);
+        } else if (state.subTab === 'interest') {
+          document.getElementById('section-interest-engine').classList.remove('hidden');
+          renderInterestEngineView();
+        } else if (state.subTab === 'simulator') {
+          document.getElementById('section-simulator').classList.remove('hidden');
+          updateSimulator();
+        }
+      } else {
+        // Individual Kid Portal: strictly scoped to state.activeUser!
+        if (state.subTab === 'main') {
+          document.getElementById('section-kid-ledger').classList.remove('hidden');
+          renderKidLedgerView(state.activeUser);
+        } else if (state.subTab === 'interest') {
+          document.getElementById('section-interest-engine').classList.remove('hidden');
+          renderInterestEngineView();
+        } else if (state.subTab === 'simulator') {
+          document.getElementById('section-simulator').classList.remove('hidden');
+          updateSimulator();
+        }
+      }
+
+      lucide.createIcons();
+    }
+
+    function renderContextualSubnav() {
+      const nav = document.getElementById('contextual-subnav');
+      const isAdmin = state.activeUser === 'admin';
+      const es = state.lang === 'es';
+
+      const pillClass = (tabKey) => {
+        const active = state.subTab === tabKey;
+        return active
+          ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap flex items-center gap-2 cursor-pointer bg-indigo-600 text-white shadow-sm'
+          : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap flex items-center gap-2 cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200/70';
+      };
+
+      if (isAdmin) {
+        nav.innerHTML = `
+          <button onclick="setSubTab('main')" class="${pillClass('main')}">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>${es ? 'Resumen Global' : 'Global Overview'}</span>
+          </button>
+          <button onclick="setSubTab('ricardo')" class="${pillClass('ricardo')}">
+            <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-[11px] font-extrabold">R</span>
+            <span>Ricardo</span>
+          </button>
+          <button onclick="setSubTab('sofia')" class="${pillClass('sofia')}">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] font-extrabold">S</span>
+            <span>Sofia</span>
+          </button>
+          <button onclick="setSubTab('fernanda')" class="${pillClass('fernanda')}">
+            <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-[11px] font-extrabold">F</span>
+            <span>Fernanda</span>
+          </button>
+          <button onclick="setSubTab('interest')" class="${pillClass('interest')}">
+            <i data-lucide="percent" class="w-4 h-4"></i>
+            <span>${es ? 'Intereses & Tasas' : 'Interest & Rates'}</span>
+          </button>
+          <button onclick="setSubTab('simulator')" class="${pillClass('simulator')} ml-auto">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+            <span>${es ? 'Simulador' : 'Simulator'}</span>
+          </button>
+        `;
+      } else {
+        const kidName = state.data[state.activeUser].name;
+        nav.innerHTML = `
+          <button onclick="setSubTab('main')" class="${pillClass('main')}">
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+            <span>${es ? `Mi Cuenta (${kidName})` : `My Account (${kidName})`}</span>
+          </button>
+          <button onclick="setSubTab('interest')" class="${pillClass('interest')}">
+            <i data-lucide="trending-up" class="w-4 h-4"></i>
+            <span>${es ? 'Mis Intereses Mensuales' : 'My Monthly Interest'}</span>
+          </button>
+          <button onclick="setSubTab('simulator')" class="${pillClass('simulator')}">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+            <span>${es ? 'Simulador de Ahorro' : 'Savings Simulator'}</span>
+          </button>
+        `;
+      }
+    }
+
+    function applyTranslations() {
+      const dict = I18N[state.lang];
+      document.querySelectorAll('.lang-label-text').forEach(el => {
+        el.textContent = state.lang === 'es' ? 'ES 🇲🇽' : 'EN 🇺🇸';
+      });
+      const bankerText = document.getElementById('banker-btn-text');
+      if (bankerText) {
+        bankerText.textContent = state.isBankerUnlocked ? dict.banker_unlocked : dict.banker_mode;
+      }
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    function updateBankerToolbar() {
+      const bar = document.getElementById('banker-toolbar');
+      const lockIcon = document.getElementById('banker-lock-icon');
+      const btn = document.getElementById('banker-toggle-btn');
+
+      if (state.isBankerUnlocked) {
+        bar.classList.remove('hidden');
+        lockIcon.setAttribute('data-lucide', 'unlock');
+        btn.classList.remove('bg-slate-900', 'hover:bg-slate-800', 'text-white');
+        btn.classList.add('bg-amber-400', 'text-slate-950', 'hover:bg-amber-300');
+      } else {
+        bar.classList.add('hidden');
+        lockIcon.setAttribute('data-lucide', 'lock');
+        btn.classList.remove('bg-amber-400', 'text-slate-950', 'hover:bg-amber-300');
+        btn.classList.add('bg-slate-900', 'text-white', 'hover:bg-slate-800');
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDER SECTION A: ADMIN OVERVIEW
+    // =========================================================================
+    function renderAdminOverview() {
+      const kids = ['ricardo', 'sofia', 'fernanda'];
+      const themeMap = {
+        blue: { ring: 'border-blue-200/80', grad: 'from-blue-600 to-indigo-600' },
+        emerald: { ring: 'border-emerald-200/80', grad: 'from-emerald-500 to-teal-600' },
+        amber: { ring: 'border-amber-200/80', grad: 'from-amber-500 to-orange-500' }
+      };
+
+      const curRate = getCurrentRateEntry();
+      document.getElementById('admin-active-rate-pill').textContent =
+        state.lang === 'es' ? `Tasa Actual: ${curRate.ratePercent}% APY` : `Active Rate: ${curRate.ratePercent}% APY`;
+
+      let familyUsd = 0;
+      let familyMxn = 0;
+      const grid = document.getElementById('family-cards-grid');
+      grid.innerHTML = '';
+
+      kids.forEach(kidKey => {
+        const info = state.data[kidKey];
+        const summary = computeAccountSummary(kidKey, '2026');
+        familyUsd += summary.usd;
+        familyMxn += summary.mxn;
+        const theme = themeMap[info.theme];
+        const dict = I18N[state.lang];
+
+        const statusBadge = summary.isEmergencySafe
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800"><i data-lucide="shield-check" class="w-3 h-3"></i> ${dict.status_protected}</span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800"><i data-lucide="alert-circle" class="w-3 h-3"></i> ${dict.status_dipped}</span>`;
+
+        const availColor = summary.availableUsd >= 0 ? 'text-emerald-600' : 'text-rose-600';
+
+        const card = document.createElement('div');
+        card.onclick = () => setSubTab(kidKey);
+        card.className = `card-hover cursor-pointer bg-white rounded-3xl border ${theme.ring} p-6 shadow-sm flex flex-col justify-between gap-5`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${theme.grad} text-white flex items-center justify-center text-xl font-extrabold shadow-sm">
+                  ${info.name[0]}
+                </div>
+                <div>
+                  <h3 class="text-xl font-extrabold text-slate-900">${info.name}</h3>
+                  <p class="text-xs text-slate-500 font-medium">${summary.enrichedTransactions.length} ${state.lang === 'es' ? 'movimientos' : 'transactions'}</p>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400"></i>
+            </div>
+
+            <div class="mb-4">${statusBadge}</div>
+
+            <div class="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+              <div>
+                <p class="text-[11px] font-bold uppercase text-slate-400">Total USD</p>
+                <p class="text-xl font-extrabold text-slate-900 mt-0.5">${fmtMoney(summary.usd)}</p>
+              </div>
+              <div>
+                <p class="text-[11px] font-bold uppercase text-slate-400">Total MXN</p>
+                <p class="text-xl font-extrabold text-slate-900 mt-0.5">${fmtMoney(summary.mxn)}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <div>
+              <span class="text-slate-500 block text-[11px]">${dict.card_avail_usd}</span>
+              <span class="font-extrabold text-sm ${availColor}">${fmtMoney(summary.availableUsd)} USD</span>
+            </div>
+            <div class="text-right">
+              <span class="text-slate-500 block text-[11px]">${dict.card_interest}</span>
+              <span class="font-extrabold text-sm text-amber-600">+${fmtMoney(summary.interestUsd)}</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('overview-total-usd').textContent = fmtMoney(familyUsd);
+      document.getElementById('overview-total-mxn').textContent = fmtMoney(familyMxn);
+
+      // Recent 10 transactions across all accounts
+      const allTxs = [];
+      kids.forEach(k => {
+        getKidTransactions(k, '2026').forEach(t => {
+          if (t.type !== 'Saldo Inicial') {
+            allTxs.push({ ...t, kidName: state.data[k].name, kidKey: k });
+          }
+        });
+      });
+
+      allTxs.sort((a, b) => b.date.localeCompare(a.date));
+      const recent = allTxs.slice(0, 10);
+      const canEditOverview = state.activeUser === 'admin' && state.isBankerUnlocked;
+
+      document.getElementById('overview-recent-tbody').innerHTML = recent.map(tx => {
+        const amountStr = tx.usd !== 0
+          ? `<span class="${tx.usd > 0 ? 'text-emerald-600' : 'text-rose-600'} font-extrabold">${fmtSigned(tx.usd)} USD</span>`
+          : `<span class="${tx.mxn > 0 ? 'text-emerald-600' : 'text-rose-600'} font-extrabold">${fmtSigned(tx.mxn)} MXN</span>`;
+
+        const editBtn = canEditOverview && !tx.autoInterestMonth
+          ? `<button onclick="event.stopPropagation(); openEditTransactionModal('${tx.kidKey}', '${tx.id}', '2026')" class="ml-2 p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer inline-flex items-center" title="${state.lang === 'es' ? 'Editar' : 'Edit'}">
+               <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+             </button>`
+          : '';
+
+        return `
+          <tr onclick="setSubTab('${tx.kidKey}')" class="hover:bg-slate-50/90 cursor-pointer transition">
+            <td class="py-3.5 px-6 font-bold text-slate-900">${tx.kidName}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-500 font-medium">${tx.date}</td>
+            <td class="py-3.5 px-4">${renderTypeBadge(tx.type)}</td>
+            <td class="py-3.5 px-4 font-medium text-slate-700">${tx.desc}</td>
+            <td class="py-3.5 px-6 text-right whitespace-nowrap">${amountStr}${editBtn}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. RENDER SECTION B: INDIVIDUAL KID PORTAL / LEDGER
+    // =========================================================================
+    function renderKidLedgerView(targetKidKey) {
+      const kidKey = targetKidKey || (state.activeUser === 'admin' ? state.subTab : state.activeUser);
+      const info = state.data[kidKey];
+      const dict = I18N[state.lang];
+      const scope = kidKey === 'ricardo' ? state.ricardoScope : '2026';
+      const summary = computeAccountSummary(kidKey, scope);
+      const curRate = getCurrentRateEntry();
+
+      // Hero Banner Theme per Kid
+      const bannerGradients = {
+        blue: 'from-blue-600 via-indigo-600 to-blue-700',
+        emerald: 'from-emerald-600 via-teal-600 to-emerald-700',
+        amber: 'from-amber-500 via-orange-500 to-amber-600'
+      };
+      const banner = document.getElementById('kid-hero-banner');
+      banner.className = `relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-lg bg-gradient-to-r ${bannerGradients[info.theme]}`;
+
+      document.getElementById('kid-avatar').textContent = info.name[0];
+      document.getElementById('kid-portal-pill').textContent =
+        state.lang === 'es' ? `Portal de ${info.name}` : `${info.name}'s Portal`;
+      document.getElementById('kid-rate-pill').textContent =
+        state.lang === 'es' ? `Ganando ${curRate.ratePercent}% APY` : `Earning ${curRate.ratePercent}% APY`;
+      document.getElementById('kid-welcome-title').textContent =
+        state.lang === 'es' ? `¡Hola, ${info.name}! 👋` : `Welcome, ${info.name}! 👋`;
+      document.getElementById('kid-subtitle').textContent =
+        state.lang === 'es'
+          ? 'Aquí puedes ver tu dinero ahorrado, tus movimientos y los intereses que ganas cada mes.'
+          : 'Track your personal savings, spending, and automated monthly interest rewards.';
+
+      // Ricardo 2025 Archive Toggle
+      const ricardoCtrl = document.getElementById('ricardo-archive-control');
+      if (kidKey === 'ricardo') {
+        ricardoCtrl.classList.remove('hidden');
+        const b26 = document.getElementById('btn-scope-2026');
+        const b25 = document.getElementById('btn-scope-2025');
+        if (state.ricardoScope === '2026') {
+          b26.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-white text-slate-900 shadow-sm';
+          b25.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-white/80 hover:text-white';
+        } else {
+          b25.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-white text-slate-900 shadow-sm';
+          b26.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-white/80 hover:text-white';
+        }
+      } else {
+        ricardoCtrl.classList.add('hidden');
+      }
+
+      // 4 Stat Cards
+      document.getElementById('kid-stat-usd').textContent = fmtMoney(summary.usd);
+      document.getElementById('kid-stat-mxn').textContent = fmtMoney(summary.mxn);
+      document.getElementById('kid-stat-interest').textContent = `+${fmtMoney(summary.interestUsd)}`;
+      document.getElementById('kid-stat-interest-mxn').textContent =
+        state.lang === 'es'
+          ? `+${fmtMoney(summary.interestMxn)} MXN en intereses`
+          : `+${fmtMoney(summary.interestMxn)} MXN in interest`;
+
+      const availEl = document.getElementById('kid-stat-avail');
+      const availNote = document.getElementById('kid-stat-avail-note');
+      const availIcon = document.getElementById('kid-avail-icon');
+
+      if (summary.isEmergencySafe) {
+        availEl.textContent = fmtMoney(summary.availableUsd);
+        availEl.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-2';
+        availNote.textContent = dict.avail_ok;
+        availIcon.className = 'w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center';
+      } else {
+        const deficit = Math.abs(summary.availableUsd).toFixed(2);
+        availEl.textContent = '$0.00';
+        availEl.className = 'text-2xl sm:text-3xl font-extrabold text-rose-600 mt-2';
+        availNote.textContent = dict.avail_low.replace('$X', `$${deficit}`);
+        availIcon.className = 'w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center';
+      }
+
+      // Emergency Fund Progress Bar
+      const pct = Math.min(100, Math.max(0, (summary.usd / 150) * 100));
+      const barEl = document.getElementById('emergency-progress-bar');
+      const pillEl = document.getElementById('emergency-status-pill');
+      barEl.style.width = `${pct}%`;
+
+      if (summary.isEmergencySafe) {
+        barEl.className = 'h-full rounded-full transition-all duration-500 bg-emerald-500';
+        pillEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        pillEl.textContent = dict.status_protected;
+      } else {
+        barEl.className = 'h-full rounded-full transition-all duration-500 bg-rose-500';
+        pillEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800';
+        pillEl.textContent = `${dict.status_dipped} ($${summary.usd.toFixed(2)} / $50.00)`;
+      }
+
+      // Filter Ledger Rows
+      const searchQ = (document.getElementById('ledger-search').value || '').toLowerCase();
+      const filterType = document.getElementById('ledger-filter-type').value;
+      const filterCurr = document.getElementById('ledger-filter-currency').value;
+
+      let rows = [...summary.enrichedTransactions];
+      if (searchQ) {
+        rows = rows.filter(r => r.desc.toLowerCase().includes(searchQ) || r.date.includes(searchQ));
+      }
+      if (filterType !== 'ALL') {
+        if (filterType === 'Retiro') {
+          rows = rows.filter(r => r.type === 'Retiro' || r.type === 'Multa');
+        } else {
+          rows = rows.filter(r => r.type === filterType);
+        }
+      }
+      if (filterCurr === 'USD') {
+        rows = rows.filter(r => r.usd !== 0);
+      } else if (filterCurr === 'MXN') {
+        rows = rows.filter(r => r.mxn !== 0);
+      }
+
+      document.getElementById('ledger-count-label').textContent =
+        state.lang === 'es' ? `Mostrando ${rows.length} movimientos` : `Showing ${rows.length} transactions`;
+
+      const canManageEntries = state.activeUser === 'admin' && state.isBankerUnlocked;
+      const thActions = document.getElementById('th-actions');
+      thActions.classList.toggle('hidden', !canManageEntries);
+      thActions.textContent = state.lang === 'es' ? 'Editar / Borrar' : 'Edit / Delete';
+
+      const ledgerAddBtn = document.getElementById('ledger-admin-add-btn');
+      if (ledgerAddBtn) {
+        ledgerAddBtn.classList.toggle('hidden', !canManageEntries);
+      }
+
+      const tbody = document.getElementById('kid-ledger-tbody');
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400 font-medium">${state.lang === 'es' ? 'No se encontraron movimientos.' : 'No matching transactions found.'}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const usdClass = r.usd > 0 ? 'text-emerald-600 font-bold' : (r.usd < 0 ? 'text-rose-600 font-bold' : 'text-slate-300');
+        const mxnClass = r.mxn > 0 ? 'text-emerald-600 font-bold' : (r.mxn < 0 ? 'text-rose-600 font-bold' : 'text-slate-300');
+        const actionCell = canManageEntries
+          ? `<td class="py-3.5 px-4 text-center whitespace-nowrap">
+              ${r.autoInterestMonth ? '<span class="text-[10px] text-slate-400 font-semibold">Auto</span>' : `
+              <div class="inline-flex items-center gap-1">
+                <button onclick="openEditTransactionModal('${kidKey}', '${r.id}', '${scope}')" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer" title="${state.lang === 'es' ? 'Editar movimiento' : 'Edit entry'}">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button onclick="deleteTransaction('${kidKey}', '${r.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer" title="${state.lang === 'es' ? 'Eliminar' : 'Delete'}">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>`}
+             </td>`
+          : '';
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="py-3.5 px-5 text-xs font-semibold text-slate-500 whitespace-nowrap">${r.date}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${renderTypeBadge(r.type)}</td>
+            <td class="py-3.5 px-4 font-semibold text-slate-800">${r.desc}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap ${usdClass}">${fmtSigned(r.usd)}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap ${mxnClass}">${fmtSigned(r.mxn)}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap font-extrabold text-slate-900">${fmtMoney(r.runningUsd)}</td>
+            <td class="py-3.5 px-5 text-right whitespace-nowrap font-bold text-slate-600">${fmtMoney(r.runningMxn)}</td>
+            ${actionCell}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderTypeBadge(type) {
+      const styles = {
+        'Deposito': 'bg-emerald-100 text-emerald-800',
+        'Retiro': 'bg-rose-100 text-rose-800',
+        'Pago': 'bg-rose-100 text-rose-800',
+        'Multa': 'bg-orange-100 text-orange-800',
+        'Deuda': 'bg-orange-100 text-orange-800',
+        'Interes': 'bg-amber-100 text-amber-800',
+        'Cambio': 'bg-indigo-100 text-indigo-800',
+        'Saldo Inicial': 'bg-slate-100 text-slate-700'
+      };
+      const cls = styles[type] || 'bg-slate-100 text-slate-700';
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${cls}">${type}</span>`;
+    }
+
+    // =========================================================================
+    // 9. RENDER SECTION C: INTEREST ENGINE & VARIABLE RATE LOG
+    // =========================================================================
+    function renderInterestEngineView() {
+      const curRate = getCurrentRateEntry();
+      document.getElementById('current-apy-display').textContent = `${Number(curRate.ratePercent).toFixed(2)}%`;
+
+      // Only Admin can edit rates; kids can inspect the rate audit log & their monthly ADB calculations
+      const editBtn = document.getElementById('btn-rate-card-edit');
+      const filterWrapper = document.getElementById('adb-kid-filter-wrapper');
+      const filterSelect = document.getElementById('adb-kid-filter');
+
+      if (state.activeUser === 'admin') {
+        editBtn.classList.remove('hidden');
+        filterWrapper.classList.remove('hidden');
+      } else {
+        editBtn.classList.add('hidden');
+        filterWrapper.classList.add('hidden');
+        filterSelect.value = state.activeUser;
+      }
+
+      // Render Rate History Audit Table (newest first)
+      const sortedRates = [...state.rateHistory].sort((a, b) => b.effectiveDate.localeCompare(a.effectiveDate));
+      document.getElementById('rate-history-tbody').innerHTML = sortedRates.map((r, idx) => {
+        const monthlyEq = (Number(r.ratePercent) / 12).toFixed(3);
+        const activeTag = idx === 0
+          ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">${state.lang === 'es' ? 'Actual' : 'Current'}</span>`
+          : '';
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-5 font-bold text-slate-700 whitespace-nowrap">${r.effectiveDate}${activeTag}</td>
+            <td class="py-3 px-4 font-extrabold text-indigo-700">${Number(r.ratePercent).toFixed(2)}% APY</td>
+            <td class="py-3 px-4 text-slate-500 font-medium">~${monthlyEq}% / ${state.lang === 'es' ? 'mes' : 'mo'}</td>
+            <td class="py-3 px-5 text-slate-700 font-medium">${r.note}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Render Monthly ADB Breakdown Table
+      const selectedKid = state.activeUser === 'admin' ? filterSelect.value : state.activeUser;
+      const filteredAdb = selectedKid === 'ALL'
+        ? state.adbRecords
+        : state.adbRecords.filter(rec => rec.kidKey === selectedKid);
+
+      const tbody = document.getElementById('adb-ledger-tbody');
+      if (filteredAdb.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400 font-medium">${state.lang === 'es' ? 'Aún no hay meses cerrados con saldo positivo.' : 'No completed months with positive balance yet.'}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filteredAdb.map(rec => `
+        <tr class="hover:bg-slate-50/90 transition">
+          <td class="py-3.5 px-5 font-extrabold text-slate-800 whitespace-nowrap">${rec.monthKey} <span class="text-[11px] font-normal text-slate-400">(${rec.daysInMonth}d)</span></td>
+          <td class="py-3.5 px-4 font-bold text-slate-700">${rec.kidName}</td>
+          <td class="py-3.5 px-4 text-right font-semibold text-slate-700">${fmtMoney(rec.adbUsd)}</td>
+          <td class="py-3.5 px-4 text-right font-semibold text-slate-500">${fmtMoney(rec.adbMxn)}</td>
+          <td class="py-3.5 px-4 text-center">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700" title="${rec.rateNote}">${rec.ratePercent.toFixed(2)}% APY</span>
+          </td>
+          <td class="py-3.5 px-4 text-right font-extrabold text-emerald-600">+${fmtMoney(rec.interestUsd)}</td>
+          <td class="py-3.5 px-4 text-right font-extrabold text-indigo-600">+${fmtMoney(rec.interestMxn)}</td>
+          <td class="py-3.5 px-5 text-center">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
+              <i data-lucide="check" class="w-3 h-3"></i>
+              ${state.lang === 'es' ? 'Acreditado' : 'Posted'}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 10. INTERACTIVE SIMULATOR
+    // =========================================================================
+    function updateSimulator() {
+      const selectorBox = document.getElementById('sim-kid-selector-box');
+      const selectEl = document.getElementById('sim-kid-select');
+
+      if (state.activeUser !== 'admin') {
+        selectorBox.classList.add('hidden');
+        selectEl.value = state.activeUser;
+      } else {
+        selectorBox.classList.remove('hidden');
+      }
+
+      const kidKey = selectEl.value;
+      const monthlyAdd = Number(document.getElementById('sim-monthly-range').value);
+      const apy = Number(document.getElementById('sim-apy-range').value);
+      const months = Number(document.getElementById('sim-months-range').value);
+
+      document.getElementById('sim-monthly-val').textContent = `+$${monthlyAdd} USD / ${state.lang === 'es' ? 'mes' : 'mo'}`;
+      document.getElementById('sim-apy-val').textContent = `${apy}% APY`;
+      document.getElementById('sim-months-val').textContent = state.lang === 'es' ? `${months} meses` : `${months} months`;
+
+      const summary = computeAccountSummary(kidKey, '2026');
+      const startBal = Math.max(0, summary.usd);
+      const monthlyRate = (apy / 100) / 12;
+
+      let balance = startBal;
+      let principal = startBal;
+      const points = [];
+
+      for (let m = 1; m <= months; m++) {
+        balance = (balance + monthlyAdd) * (1 + monthlyRate);
+        principal += monthlyAdd;
+        points.push({
+          month: m,
+          principal,
+          interest: Math.max(0, balance - principal),
+          total: balance
+        });
+      }
+
+      const finalTotal = points[points.length - 1].total;
+      const totalInterest = points[points.length - 1].interest;
+
+      document.getElementById('sim-res-start').textContent = fmtMoney(startBal);
+      document.getElementById('sim-res-interest').textContent = `+${fmtMoney(totalInterest)}`;
+      document.getElementById('sim-res-final').textContent = fmtMoney(finalTotal);
+
+      const step = Math.max(1, Math.floor(points.length / 12));
+      const sampled = points.filter((_, idx) => (idx + 1) % step === 0 || idx === points.length - 1).slice(0, 12);
+      const maxVal = Math.max(10, finalTotal);
+
+      document.getElementById('sim-bars-container').innerHTML = sampled.map(pt => {
+        const pHeight = Math.round((pt.principal / maxVal) * 100);
+        const iHeight = Math.max(2, Math.round((pt.interest / maxVal) * 100));
+        return `
+          <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+            <div class="w-full max-w-[32px] flex flex-col justify-end rounded-t-lg overflow-hidden transition-all duration-300" style="height: ${Math.min(100, pHeight + iHeight)}%">
+              <div class="w-full bg-amber-400" style="height: ${Math.round((pt.interest / pt.total) * 100)}%"></div>
+              <div class="w-full bg-indigo-500 flex-1"></div>
+            </div>
+            <span class="text-[10px] font-bold text-slate-400">M${pt.month}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. ADMIN / BANKER ACTIONS (PIN, TRANSACTIONS, FX, VARIABLE RATE)
+    // =========================================================================
+    function handleBankerModeClick() {
+      if (state.isBankerUnlocked) {
+        state.isBankerUnlocked = false;
+        showToast(state.lang === 'es' ? 'Modo Banco bloqueado' : 'Banker Mode locked', 'info');
+        renderApp();
+      } else {
+        document.getElementById('pin-input').value = '';
+        openModal('modal-pin');
+        setTimeout(() => document.getElementById('pin-input').focus(), 100);
+      }
+    }
+
+    function verifyPin(e) {
+      e.preventDefault();
+      const val = document.getElementById('pin-input').value.trim();
+      if (val === BANKER_PIN) {
+        state.isBankerUnlocked = true;
+        closeModal('modal-pin');
+        showToast(state.lang === 'es' ? '¡Modo Banco activado!' : 'Banker Mode unlocked!', 'success');
+        renderApp();
+      } else {
+        showToast(state.lang === 'es' ? 'PIN incorrecto (usa 1234)' : 'Incorrect PIN (try 1234)', 'error');
+      }
+    }
+
+    function openTransactionModal(defaultType = 'Deposito') {
+      if (!state.isBankerUnlocked) {
+        handleBankerModeClick();
+        return;
+      }
+      const dict = I18N[state.lang];
+      document.getElementById('tx-edit-id').value = '';
+      document.getElementById('tx-edit-original-kid').value = '';
+      document.getElementById('tx-edit-scope').value = (state.subTab === 'ricardo') ? state.ricardoScope : '2026';
+
+      document.getElementById('modal-tx-heading').textContent = dict.modal_tx_title;
+      document.getElementById('btn-modal-save-tx').textContent = dict.btn_save_tx;
+      document.getElementById('btn-modal-delete-tx').classList.add('hidden');
+      document.getElementById('modal-tx-icon').setAttribute('data-lucide', 'plus-circle');
+
+      if (['ricardo', 'sofia', 'fernanda'].includes(state.subTab)) {
+        document.getElementById('tx-kid').value = state.subTab;
+      }
+      document.getElementById('tx-type').value = defaultType;
+      document.getElementById('tx-amount').value = '';
+      document.getElementById('tx-usd-signed').value = '0';
+      document.getElementById('tx-mxn-signed').value = '0';
+      document.getElementById('tx-desc').value = '';
+      document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
+
+      handleTxTypeChange();
+      openModal('modal-transaction');
+    }
+
+    function openEditTransactionModal(kidKey, txId, scope = '2026') {
+      if (!state.isBankerUnlocked) {
+        handleBankerModeClick();
+        return;
+      }
+      const list = getKidTransactions(kidKey, scope);
+      const tx = list.find(t => t.id === txId);
+      if (!tx) return;
+
+      const dict = I18N[state.lang];
+      document.getElementById('tx-edit-id').value = tx.id;
+      document.getElementById('tx-edit-original-kid').value = kidKey;
+      document.getElementById('tx-edit-scope').value = scope;
+
+      document.getElementById('modal-tx-heading').textContent = dict.modal_tx_edit_title;
+      document.getElementById('btn-modal-save-tx').textContent = dict.btn_update_tx;
+      document.getElementById('btn-modal-delete-tx').classList.remove('hidden');
+      document.getElementById('modal-tx-icon').setAttribute('data-lucide', 'pencil');
+
+      document.getElementById('tx-kid').value = kidKey;
+      // Ensure the select has the type option or fallback cleanly
+      const typeSelect = document.getElementById('tx-type');
+      const hasOption = Array.from(typeSelect.options).some(o => o.value === tx.type);
+      typeSelect.value = hasOption ? tx.type : (tx.usd >= 0 && tx.mxn >= 0 ? 'Deposito' : 'Retiro');
+
+      document.getElementById('tx-date').value = tx.date;
+      document.getElementById('tx-desc').value = tx.desc;
+
+      // Always show explicit signed USD & MXN fields in Edit mode so Admin can edit single or dual-currency entries accurately
+      document.getElementById('tx-single-currency-fields').classList.add('hidden');
+      document.getElementById('tx-dual-currency-fields').classList.remove('hidden');
+      document.getElementById('tx-usd-signed').value = Number(tx.usd || 0);
+      document.getElementById('tx-mxn-signed').value = Number(tx.mxn || 0);
+
+      openModal('modal-transaction');
+    }
+
+    function handleTxTypeChange() {
+      const isEditing = Boolean(document.getElementById('tx-edit-id').value);
+      const type = document.getElementById('tx-type').value;
+      const singleBox = document.getElementById('tx-single-currency-fields');
+      const dualBox = document.getElementById('tx-dual-currency-fields');
+
+      if (isEditing || type === 'Cambio' || type === 'Saldo Inicial') {
+        singleBox.classList.add('hidden');
+        dualBox.classList.remove('hidden');
+      } else {
+        singleBox.classList.remove('hidden');
+        dualBox.classList.add('hidden');
+      }
+    }
+
+    function submitTransactionForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('tx-edit-id').value;
+      const originalKid = document.getElementById('tx-edit-original-kid').value;
+      const scope = document.getElementById('tx-edit-scope').value || '2026';
+
+      const kidKey = document.getElementById('tx-kid').value;
+      const type = document.getElementById('tx-type').value;
+      const date = document.getElementById('tx-date').value;
+      const desc = document.getElementById('tx-desc').value.trim();
+
+      let usdVal = 0;
+      let mxnVal = 0;
+
+      const usingDualFields = !document.getElementById('tx-dual-currency-fields').classList.contains('hidden');
+      if (usingDualFields) {
+        usdVal = Number(parseFloat(document.getElementById('tx-usd-signed').value || 0).toFixed(2));
+        mxnVal = Number(parseFloat(document.getElementById('tx-mxn-signed').value || 0).toFixed(2));
+        if (usdVal === 0 && mxnVal === 0) return;
+      } else {
+        const currency = document.getElementById('tx-currency').value;
+        const rawAmount = Math.abs(parseFloat(document.getElementById('tx-amount').value));
+        if (!rawAmount || rawAmount <= 0) return;
+        const isPositive = (type === 'Deposito' || type === 'Interes' || type === 'Saldo Inicial');
+        const signed = isPositive ? rawAmount : -rawAmount;
+        usdVal = currency === 'USD' ? Number(signed.toFixed(2)) : 0;
+        mxnVal = currency === 'MXN' ? Number(signed.toFixed(2)) : 0;
+      }
+
+      if (editId) {
+        // Remove from original account list (supports moving an entry between kids if needed)
+        const origList = getKidTransactions(originalKid || kidKey, scope);
+        const idx = origList.findIndex(t => t.id === editId);
+        if (idx !== -1) {
+          origList.splice(idx, 1);
+        }
+        const targetList = getKidTransactions(kidKey, scope);
+        targetList.push({
+          id: editId,
+          date,
+          type,
+          desc,
+          usd: usdVal,
+          mxn: mxnVal
+        });
+      } else {
+        const targetList = getKidTransactions(kidKey, scope);
+        targetList.push({
+          id: 'tx-' + Date.now(),
+          date,
+          type,
+          desc,
+          usd: usdVal,
+          mxn: mxnVal
+        });
+      }
+
+      runMonthlyInterestAutomation(false);
+      closeModal('modal-transaction');
+      showToast(
+        editId
+          ? (state.lang === 'es' ? `Movimiento actualizado en ${state.data[kidKey].name}` : `Entry updated for ${state.data[kidKey].name}`)
+          : (state.lang === 'es' ? `Movimiento guardado para ${state.data[kidKey].name}` : `Transaction saved for ${state.data[kidKey].name}`),
+        'success'
+      );
+      renderApp();
+    }
+
+    function deleteFromEditModal() {
+      const editId = document.getElementById('tx-edit-id').value;
+      const originalKid = document.getElementById('tx-edit-original-kid').value || document.getElementById('tx-kid').value;
+      if (!editId) return;
+      closeModal('modal-transaction');
+      deleteTransaction(originalKid, editId);
+    }
+      document.getElementById('tx-type').value = defaultType;
+      document.getElementById('tx-amount').value = '';
+      document.getElementById('tx-desc').value = '';
+      document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
+      openModal('modal-transaction');
+    }
+
+    function submitNewTransaction(e) {
+      e.preventDefault();
+      const kidKey = document.getElementById('tx-kid').value;
+      const type = document.getElementById('tx-type').value;
+      const currency = document.getElementById('tx-currency').value;
+      const rawAmount = Math.abs(parseFloat(document.getElementById('tx-amount').value));
+      const date = document.getElementById('tx-date').value;
+      const desc = document.getElementById('tx-desc').value.trim();
+
+      if (!rawAmount || rawAmount <= 0) return;
+
+      const signed = (type === 'Deposito') ? rawAmount : -rawAmount;
+      const targetList = getKidTransactions(kidKey, '2026');
+      targetList.push({
+        id: 'tx-' + Date.now(),
+        date,
+        type,
+        desc,
+        usd: currency === 'USD' ? signed : 0,
+        mxn: currency === 'MXN' ? signed : 0
+      });
+
+      runMonthlyInterestAutomation(false);
+      closeModal('modal-transaction');
+      showToast(state.lang === 'es' ? `Movimiento guardado para ${state.data[kidKey].name}` : `Transaction saved for ${state.data[kidKey].name}`, 'success');
+      renderApp();
+    }
+
+    function openFxModal() {
+      if (!state.isBankerUnlocked) {
+        handleBankerModeClick();
+        return;
+      }
+      if (['ricardo', 'sofia', 'fernanda'].includes(state.subTab)) {
+        document.getElementById('fx-kid').value = state.subTab;
+      }
+      document.getElementById('fx-date').value = new Date().toISOString().split('T')[0];
+      updateFxPreview();
+      openModal('modal-fx');
+    }
+
+    function updateFxPreview() {
+      const dir = document.getElementById('fx-direction').value;
+      const amt = parseFloat(document.getElementById('fx-amount').value) || 0;
+      const rate = parseFloat(document.getElementById('fx-rate').value) || 20.15;
+      const label = document.getElementById('fx-amount-label');
+      const preview = document.getElementById('fx-preview-text');
+
+      if (dir === 'MXN_TO_USD') {
+        label.textContent = state.lang === 'es' ? 'Monto origen (MXN)' : 'Source Amount (MXN)';
+        const usdOut = (amt / rate).toFixed(2);
+        preview.textContent = `$${amt.toFixed(2)} MXN → +$${usdOut} USD (@ ${rate})`;
+      } else {
+        label.textContent = state.lang === 'es' ? 'Monto origen (USD)' : 'Source Amount (USD)';
+        const mxnOut = (amt * rate).toFixed(2);
+        preview.textContent = `$${amt.toFixed(2)} USD → +$${mxnOut} MXN (@ ${rate})`;
+      }
+    }
+
+    function submitFxTransaction(e) {
+      e.preventDefault();
+      const kidKey = document.getElementById('fx-kid').value;
+      const dir = document.getElementById('fx-direction').value;
+      const amt = Math.abs(parseFloat(document.getElementById('fx-amount').value));
+      const rate = parseFloat(document.getElementById('fx-rate').value);
+      const date = document.getElementById('fx-date').value;
+
+      if (!amt || !rate) return;
+
+      let usdDelta = 0;
+      let mxnDelta = 0;
+      let desc = '';
+
+      if (dir === 'MXN_TO_USD') {
+        usdDelta = Number((amt / rate).toFixed(2));
+        mxnDelta = -Number(amt.toFixed(2));
+        desc = `Cambio Pesos a USD (TC ${rate})`;
+      } else {
+        usdDelta = -Number(amt.toFixed(2));
+        mxnDelta = Number((amt * rate).toFixed(2));
+        desc = `Cambio USD a Pesos (TC ${rate})`;
+      }
+
+      getKidTransactions(kidKey, '2026').push({
+        id: 'fx-' + Date.now(),
+        date,
+        type: 'Cambio',
+        desc,
+        usd: usdDelta,
+        mxn: mxnDelta
+      });
+
+      runMonthlyInterestAutomation(false);
+      closeModal('modal-fx');
+      showToast(state.lang === 'es' ? 'Cambio de divisa registrado' : 'Currency exchange recorded', 'success');
+      renderApp();
+    }
+
+    function openRateModal() {
+      if (!state.isBankerUnlocked) {
+        handleBankerModeClick();
+        return;
+      }
+      const cur = getCurrentRateEntry();
+      document.getElementById('new-rate-apy').value = cur.ratePercent;
+      document.getElementById('new-rate-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('new-rate-note').value = '';
+      openModal('modal-rate');
+    }
+
+    function submitNewInterestRate(e) {
+      e.preventDefault();
+      const ratePercent = parseFloat(document.getElementById('new-rate-apy').value);
+      const effectiveDate = document.getElementById('new-rate-date').value;
+      const note = document.getElementById('new-rate-note').value.trim();
+
+      if (isNaN(ratePercent) || ratePercent < 0) return;
+
+      state.rateHistory.push({
+        id: 'rate-' + Date.now(),
+        effectiveDate,
+        ratePercent,
+        changedBy: 'Papá (Admin)',
+        note
+      });
+
+      // Re-run monthly interest automation so any months on/after effectiveDate use the updated rate
+      runMonthlyInterestAutomation(false);
+      closeModal('modal-rate');
+      showToast(
+        state.lang === 'es'
+          ? `Nueva tasa de ${ratePercent}% APY registrada en bitácora`
+          : `New ${ratePercent}% APY rate saved to audit log`,
+        'success'
+      );
+      renderApp();
+    }
+
+    function deleteTransaction(kidKey, txId) {
+      showConfirmDialog(
+        state.lang === 'es' ? '¿Eliminar este movimiento?' : 'Delete this transaction?',
+        state.lang === 'es' ? 'Los saldos e intereses mensuales se recalcularán automáticamente.' : 'Balances and monthly interest will automatically recalculate.',
+        () => {
+          if (kidKey === 'ricardo') {
+            state.data.ricardo.transactions2026 = state.data.ricardo.transactions2026.filter(t => t.id !== txId);
+            state.data.ricardo.transactions2025 = state.data.ricardo.transactions2025.filter(t => t.id !== txId);
+          } else {
+            state.data[kidKey].transactions = state.data[kidKey].transactions.filter(t => t.id !== txId);
+          }
+          runMonthlyInterestAutomation(false);
+          renderApp();
+          showToast(state.lang === 'es' ? 'Movimiento eliminado' : 'Transaction deleted', 'info');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 12. EXCEL (.XLSX) EXPORT & IMPORT
+    // =========================================================================
+    function exportToExcel() {
+      try {
+        const wb = XLSX.utils.book_new();
+
+        const buildSheet = (kidKey, scope = '2026') => {
+          const summary = computeAccountSummary(kidKey, scope);
+          const rows = summary.enrichedTransactions.map(t => ({
+            Fecha: t.date,
+            Tipo: t.type,
+            Concepto: t.desc,
+            USD: t.usd,
+            MXN: t.mxn,
+            Saldo_USD: t.runningUsd,
+            Saldo_MXN: t.runningMxn
+          }));
+          return XLSX.utils.json_to_sheet(rows);
+        };
+
+        XLSX.utils.book_append_sheet(wb, buildSheet('ricardo', '2026'), 'Ricardo 2026');
+        XLSX.utils.book_append_sheet(wb, buildSheet('ricardo', '2025'), 'Ricardo 2025');
+        XLSX.utils.book_append_sheet(wb, buildSheet('sofia'), 'Sofia');
+        XLSX.utils.book_append_sheet(wb, buildSheet('fernanda'), 'Fernanda');
+
+        const rateRows = state.rateHistory.map(r => ({
+          Vigente_Desde: r.effectiveDate,
+          Tasa_APY_Pct: r.ratePercent,
+          Nota: r.note
+        }));
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rateRows), 'Historial Tasas');
+
+        XLSX.writeFile(wb, `Banco_Salvatierra_${new Date().toISOString().split('T')[0]}.xlsx`);
+        toggleDataMenu(false);
+        showToast(state.lang === 'es' ? 'Excel descargado con historial de tasas' : 'Excel downloaded with rate log', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Error exporting Excel', 'error');
+      }
+    }
+
+    function importFromExcel(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const wb = XLSX.read(data, { type: 'array' });
+
+          const parseSheet = (sheetName) => {
+            if (!wb.Sheets[sheetName]) return null;
+            const json = XLSX.utils.sheet_to_json(wb.Sheets[sheetName]);
+            return json.map((row, idx) => ({
+              id: 'imp-' + sheetName + '-' + idx + '-' + Date.now(),
+              date: String(row.Fecha || row.Date || '2026-01-01').slice(0, 10),
+              type: row.Tipo || row.Type || 'Deposito',
+              desc: row.Concepto || row.Description || 'Movimiento',
+              usd: Number(row.USD || 0),
+              mxn: Number(row.MXN || 0)
+            }));
+          };
+
+          const r26 = parseSheet('Ricardo 2026');
+          const sof = parseSheet('Sofia');
+          const fer = parseSheet('Fernanda');
+
+          if (r26 && r26.length) state.data.ricardo.transactions2026 = r26;
+          if (sof && sof.length) state.data.sofia.transactions = sof;
+          if (fer && fer.length) state.data.fernanda.transactions = fer;
+
+          runMonthlyInterestAutomation(false);
+          renderApp();
+          toggleDataMenu(false);
+          showToast(state.lang === 'es' ? 'Excel importado correctamente' : 'Excel imported successfully', 'success');
+        } catch (err) {
+          console.error(err);
+          showToast(state.lang === 'es' ? 'Error al leer Excel' : 'Failed to parse Excel', 'error');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function confirmResetData() {
+      toggleDataMenu(false);
+      showConfirmDialog(
+        state.lang === 'es' ? '¿Restaurar datos originales?' : 'Restore original spreadsheet data?',
+        state.lang === 'es'
+          ? 'Se restablecerán los movimientos exactos de Ricardo, Sofia, Fernanda y la tasa inicial del 5.0% APY.'
+          : 'This will restore Ricardo, Sofia, Fernanda, and the initial 5.0% APY rate.',
+        () => {
+          state.data = JSON.parse(JSON.stringify(INITIAL_DATA));
+          state.rateHistory = JSON.parse(JSON.stringify(INITIAL_RATE_HISTORY));
+          runMonthlyInterestAutomation(false);
+          renderApp();
+          showToast(state.lang === 'es' ? 'Datos originales restaurados' : 'Original data restored', 'success');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 13. UI & CLIPBOARD HELPERS
+    // =========================================================================
+    function setRicardoScope(scope) {
+      state.ricardoScope = scope;
+      renderKidLedgerView('ricardo');
+      lucide.createIcons();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'es' ? 'en' : 'es';
+      runMonthlyInterestAutomation(false);
+      renderApp();
+    }
+
+    function toggleDataMenu(forceState) {
+      const dd = document.getElementById('data-menu-dropdown');
+      if (typeof forceState === 'boolean') {
+        dd.classList.toggle('hidden', !forceState);
+      } else {
+        dd.classList.toggle('hidden');
+      }
+    }
+
+    function copyPortalLink(userKey) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('user', userKey);
+      const text = url.toString();
+
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+
+      showToast(
+        state.lang === 'es'
+          ? `Enlace directo para ${userKey.toUpperCase()} copiado`
+          : `Direct link for ${userKey.toUpperCase()} copied`,
+        'success'
+      );
+    }
+
+    function copyCurrentPortalLink() {
+      if (state.activeUser) copyPortalLink(state.activeUser);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showConfirmDialog(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      const yesBtn = document.getElementById('confirm-yes-btn');
+      yesBtn.onclick = () => {
+        closeModal('modal-confirm');
+        onConfirm();
+      };
+      openModal('modal-confirm');
+    }
+
+    function showToast(message, variant = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-900 text-white border-emerald-700',
+        error: 'bg-rose-900 text-white border-rose-700',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold flex items-center justify-between gap-3 transition-all duration-300 ${colors[variant] || colors.info}`;
+      el.innerHTML = `<span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('data-menu-dropdown');
+      if (dd && !dd.classList.contains('hidden') && !e.target.closest('#data-menu-dropdown') && !e.target.closest('[title="Excel & Backup"]')) {
+        dd.classList.add('hidden');
+      }
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      runMonthlyInterestAutomation(false);
+
+      // Check URL query parameter (?user=ricardo | sofia | fernanda | admin)
+      const params = new URLSearchParams(window.location.search);
+      const requestedUser = (params.get('user') || '').toLowerCase();
+      if (['ricardo', 'sofia', 'fernanda', 'admin'].includes(requestedUser)) {
+        state.activeUser = requestedUser;
+      } else {
+        state.activeUser = null; // Show friendly User Profile Picker first
+      }
+
+      renderApp();
+    });
+  </script>
+</body>
+</html>
