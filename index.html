@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banco Salvatierra | Banca Familiar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #2563eb;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; color: var(--primary-dark); cursor: pointer; }
+    .brand-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0f766e, #0ea5e9);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-2); transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #1d4ed8; }
+    .btn-danger { background: var(--danger-bg); border-color: #fecaca; color: var(--danger); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .profile-card {
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .avatar {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; font-weight: 800; color: #fff;
+    }
+    .stat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .stat-value { font-size: 1.75rem; font-weight: 800; margin-top: 4px; }
+    .stat-sub { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+    }
+    .badge-green { background: var(--success-bg); color: var(--success); }
+    .badge-red { background: var(--danger-bg); color: var(--danger); }
+    .badge-amber { background: var(--warn-bg); color: var(--warn); }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-teal { background: var(--primary-soft); color: var(--primary-dark); }
+    .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 10px; }
+    .progress-bar { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    tr:hover td { background: #f8fafc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .pos { color: var(--success); }
+    .neg { color: var(--danger); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: 16px; width: 100%; max-width: 500px;
+      padding: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .form-control {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px;
+      font-size: 0.92rem; font-family: inherit;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .section-title { font-size: 1.08rem; font-weight: 800; margin: 0 0 4px; }
+    .section-sub { font-size: 0.86rem; color: var(--muted); margin: 0 0 14px; }
+    .alert { padding: 12px 14px; border-radius: 12px; font-size: 0.88rem; margin-bottom: 16px; }
+    .alert-warn { background: var(--warn-bg); color: #92400e; border: 1px solid #fde68a; }
+    .alert-info { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+    .pill-filter { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .sync-pill {
+      font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      .stat-value { font-size: 1.45rem; }
+      .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-badge">🏦</div>
+        <div>
+          <div>Banco Salvatierra</div>
+          <div style="font-size:0.72rem;font-weight:600;color:var(--muted)" id="brandSub">Banca Familiar</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <span class="sync-pill" id="syncBadge">☁️ Local</span>
+        <button class="btn btn-sm" onclick="toggleLang()" id="langBtn">🌐 EN / ES</button>
+        <button class="btn btn-sm" onclick="goHome()" id="switchUserBtn">👥 Cambiar Usuario</button>
+        <button class="btn btn-sm" onclick="openPinModal()" id="adminLockBtn">🔒 Modo Banco</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <!-- PIN Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal" style="max-width:360px">
+      <h3 class="section-title" id="pinModalTitle">🔒 Acceso Modo Banco (Papá)</h3>
+      <p class="section-sub" id="pinModalSub">Ingresa el PIN de administrador para agregar, editar o ajustar tasas (PIN por defecto: 1234).</p>
+      <div class="form-group">
+        <input type="password" id="pinInput" class="form-control" placeholder="PIN (1234)" maxlength="8" onkeydown="if(event.key==='Enter')submitPin()" />
+      </div>
+      <div id="pinError" style="color:var(--danger);font-size:0.83rem;margin-bottom:10px;display:none"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" onclick="closeModal('pinModal')">Cancelar</button>
+        <button class="btn btn-primary" onclick="submitPin()">Desbloquear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Transaction Modal -->
+  <div class="modal-backdrop" id="txModal">
+    <div class="modal">
+      <h3 class="section-title" id="txModalTitle">Nuevo Movimiento</h3>
+      <p class="section-sub" id="txModalSub">Registra o edita un depósito, retiro o cambio de divisa.</p>
+      <input type="hidden" id="txEditId" />
+      <div class="row-2">
+        <div class="form-group">
+          <label id="lblAccount">Cuenta</label>
+          <select id="txAccount" class="form-control">
+            <option value="Ricardo 2026">Ricardo (2026 Actual)</option>
+            <option value="Sofia">Sofia</option>
+            <option value="Fernanda">Fernanda</option>
+            <option value="Ricardo 2025">Ricardo (Archivo 2025)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label id="lblDate">Fecha</label>
+          <input type="date" id="txDate" class="form-control" />
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label id="lblType">Tipo de Movimiento</label>
+          <select id="txType" class="form-control">
+            <option value="Deposito">Depósito (+)</option>
+            <option value="Retiro">Retiro (-)</option>
+            <option value="Pago">Pago (-)</option>
+            <option value="Multa">Multa (-)</option>
+            <option value="Deuda">Deuda (-)</option>
+            <option value="Cambio">Cambio Divisa (USD ↔ MXN)</option>
+            <option value="Interes">Interés Mensual (+)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label id="lblDetails">Concepto / Detalles</label>
+          <input type="text" id="txDetails" class="form-control" placeholder="Ej. Limpieza, Regalo, Ahorro..." />
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label id="lblUsd">Monto USD ($)</label>
+          <input type="number" step="0.01" id="txUsd" class="form-control" placeholder="0.00" />
+        </div>
+        <div class="form-group">
+          <label id="lblMxn">Monto MXN ($)</label>
+          <input type="number" step="0.01" id="txMxn" class="form-control" placeholder="0.00" />
+        </div>
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-bottom:14px" id="txSignHint">
+        Tip: Para Depósitos usa números positivos; para Retiros/Pagos/Multas el sistema aplica signo negativo automáticamente si escribes el valor positivo. En Cambio de Divisa puedes poner ambos signos (ej. +76.15 USD y -1500 MXN).
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" onclick="closeModal('txModal')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveTx()">Guardar Movimiento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Variable Interest Rate Modal -->
+  <div class="modal-backdrop" id="rateModal">
+    <div class="modal">
+      <h3 class="section-title">📈 Configurar Tasa de Interés Variable</h3>
+      <p class="section-sub">Cambia la tasa anual (APY %). El historial guarda cada cambio y recalcula el interés mensual automático sobre el Saldo Promedio Diario.</p>
+      <div class="row-2">
+        <div class="form-group">
+          <label>Nueva Tasa Anual (APY %)</label>
+          <input type="number" step="0.1" id="newRateVal" class="form-control" placeholder="5.0" />
+        </div>
+        <div class="form-group">
+          <label>Fecha Efectiva</label>
+          <input type="date" id="newRateDate" class="form-control" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Nota / Motivo del Cambio</label>
+        <input type="text" id="newRateNote" class="form-control" placeholder="Ej. Tasa promocional verano, Ajuste anual..." />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" onclick="closeModal('rateModal')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveNewRate()">Actualizar Tasa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete / Reset Modal -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal" style="max-width:380px">
+      <h3 class="section-title" id="confirmTitle">Confirmar Acción</h3>
+      <p class="section-sub" id="confirmMsg">¿Deseas continuar?</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" onclick="closeModal('confirmModal')">Cancelar</button>
+        <button class="btn btn-danger" id="confirmYesBtn">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Sync Config Modal -->
+  <div class="modal-backdrop" id="ghModal">
+    <div class="modal">
+      <h3 class="section-title">☁️ Sincronización en la Nube (GitHub)</h3>
+      <p class="section-sub">Conecta tu repositorio para que cualquier cambio que hagas aquí se publique automáticamente en <code>data.json</code> y lo vean Chrome, Edge y los celulares de tus hijos.</p>
+      <div class="row-2">
+        <div class="form-group">
+          <label>Usuario GitHub</label>
+          <input type="text" id="ghOwner" class="form-control" placeholder="ricsal" />
+        </div>
+        <div class="form-group">
+          <label>Repositorio</label>
+          <input type="text" id="ghRepo" class="form-control" placeholder="banco-salvatierra" />
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label>Rama (Branch)</label>
+          <input type="text" id="ghBranch" class="form-control" placeholder="main" />
+        </div>
+        <div class="form-group">
+          <label>Archivo de Datos</label>
+          <input type="text" id="ghPath" class="form-control" placeholder="data.json" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>GitHub Personal Access Token (PAT)</label>
+        <input type="password" id="ghToken" class="form-control" placeholder="ghp_... o github_pat_..." />
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:4px">
+          Solo se guarda en tu navegador de Papá. Tus hijos no necesitan token para ver los cambios.
+        </div>
+      </div>
+      <div id="ghModalStatus" style="font-size:0.83rem;margin-bottom:10px;display:none"></div>
+      <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
+        <button class="btn btn-sm" onclick="pullFromGitHub(true)">⬇️ Cargar desde GitHub</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn" onclick="closeModal('ghModal')">Cancelar</button>
+          <button class="btn btn-primary" onclick="saveGhConfigAndPush()">Guardar y Publicar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_DATA = {"Ricardo 2026": [{"date": "2026-01-01", "type": "Saldo 2025", "details": "Saldo 2025", "usd": 86.12, "mxn": 500.0}, {"date": "2026-02-15", "type": "Deposito", "details": "Cacas de Enero y 15 Feb", "usd": 20.0, "mxn": 0.0}, {"date": "2026-02-15", "type": "Retiro", "details": "Pago Control remoto", "usd": -7.5, "mxn": 0.0}, {"date": "2026-02-15", "type": "Retiro", "details": "Googles", "usd": -5.0, "mxn": 0.0}, {"date": "2026-02-15", "type": "Retiro", "details": "Iglesia", "usd": -1.0, "mxn": 0.0}, {"date": "2026-04-07", "type": "Deposito", "details": "Pago Cacas", "usd": 25.0, "mxn": 0.0}, {"date": "2026-05-03", "type": "deposito", "details": "pago cacas y jardin", "usd": 26.0, "mxn": 0.0}, {"date": "2026-06-12", "type": "Deposito", "details": "Pago clases", "usd": 300.0, "mxn": 0.0}, {"date": "2026-07-12", "type": "Retiro", "details": "multa", "usd": -35.0, "mxn": 0.0}, {"date": "2026-07-22", "type": "Retiro", "details": "Pintura", "usd": -75.0, "mxn": 0.0}, {"date": "2026-08-25", "type": "Retiro", "details": "multa", "usd": -35.0, "mxn": 0.0}, {"date": "2026-10-01", "type": "Retiro", "details": "Celular", "usd": -90.0, "mxn": 0.0}, {"date": "2026-10-20", "type": "Retiro", "details": "Horno de Microndas", "usd": -50.0, "mxn": 0.0}, {"date": "2026-11-01", "type": "Deposito", "details": "Cacas Agost a Oct", "usd": 20.0, "mxn": 0.0}, {"date": "2026-04-06", "type": "Deposito", "details": "Nina Esme Cumple", "usd": 0.0, "mxn": 1000.0}, {"date": "2026-11-26", "type": "Deposito", "details": "Efectivo Deposito", "usd": 0.0, "mxn": 720.0}], "Ricardo 2025": [{"date": "2024-12-15", "type": "Deposito", "details": "Tarjeta de Regalo de cumpleanos", "usd": 50.0, "mxn": 0.0}, {"date": "2024-12-15", "type": "Deposito", "details": "Regalos de Navidad Edgar y Clau", "usd": 30.0, "mxn": 0.0}, {"date": "2024-12-15", "type": "Deposito", "details": "Deposito en Efectivo", "usd": 10.0, "mxn": 0.0}, {"date": "2024-12-15", "type": "Deposito", "details": "Abuelo Richard en Nov", "usd": 0.0, "mxn": 500.0}, {"date": "2024-12-15", "type": "Deposito", "details": "Padrino Hugo", "usd": 0.0, "mxn": 500.0}, {"date": "2024-12-15", "type": "Deposito", "details": "Nina Quetita", "usd": 0.0, "mxn": 500.0}, {"date": "2024-12-15", "type": "Retiro", "details": "Comida Animales", "usd": 0.0, "mxn": -200.0}, {"date": "2024-12-15", "type": "Retiro", "details": "Cambio de divisa (tipo de cambio 20.12MXP x 1 USD", "usd": 0.0, "mxn": -1300.0}, {"date": "2024-12-15", "type": "Deposito", "details": "Cambio de divisa (tipo de cambio 20.12MXP x 1 USD", "usd": 64.62, "mxn": 0.0}, {"date": "2024-12-24", "type": "Deposito", "details": "Deposito abuelo", "usd": 0.0, "mxn": 200.0}, {"date": "2024-12-31", "type": "Deposito", "details": "Alcancia", "usd": 0.0, "mxn": 400.0}, {"date": "2025-01-03", "type": "Deposito", "details": "pago caca", "usd": 5.0, "mxn": 0.0}, {"date": "2025-01-03", "type": "Retiro", "details": "Boleto Disneyland", "usd": -120.0, "mxn": 0.0}, {"date": "2025-01-17", "type": "Deposito", "details": "Trabajo", "usd": 2.5, "mxn": 0.0}, {"date": "2025-01-19", "type": "Deposito", "details": "niñero", "usd": 2.0, "mxn": 0.0}, {"date": "2025-02-01", "type": "Deposito", "details": "Raton - Fer", "usd": 19.0, "mxn": 0.0}, {"date": "2025-02-23", "type": "Deposito", "details": "Cacas y niñeros", "usd": 20.0, "mxn": 0.0}, {"date": "2025-03-15", "type": "Deposito", "details": "Cacas y niñeros", "usd": 2.5, "mxn": 0.0}, {"date": "2025-04-08", "type": "Retiro", "details": "Seaworld", "usd": -70.0, "mxn": 0.0}, {"date": "2026-11-29", "type": "deuda", "details": "Chamarra", "usd": -30.0, "mxn": 0.0}, {"date": "2026-11-29", "type": "deuda", "details": "camiseta", "usd": -4.5, "mxn": 0.0}, {"date": "2026-11-29", "type": "Deposito", "details": "cacas", "usd": 10.0, "mxn": 0.0}, {"date": "2026-11-29", "type": "Deposito", "details": "Deposito", "usd": 25.0, "mxn": 0.0}, {"date": "2026-11-29", "type": "Retiro", "details": "multa", "usd": -1.0, "mxn": 0.0}, {"date": "2026-11-29", "type": "Deposito", "details": "Regalo Clau", "usd": 100.0, "mxn": 0.0}, {"date": "2025-07-26", "type": "Deposito", "details": "galletad", "usd": 0.0, "mxn": 50.0}, {"date": "2025-07-26", "type": "Retiro", "details": "Sofia regslo", "usd": 0.0, "mxn": -300.0}, {"date": "2025-07-25", "type": "Deposito", "details": "Deposito", "usd": 0.0, "mxn": 320.0}, {"date": "2025-08-02", "type": "Deposito", "details": "galletas", "usd": 0.0, "mxn": 50.0}, {"date": "2025-08-17", "type": "Deposito", "details": "dep", "usd": 0.0, "mxn": 40.0}, {"date": "2025-09-01", "type": "Deposito", "details": "Cacas", "usd": 5.0, "mxn": 0.0}, {"date": "2025-09-03", "type": "Deposito", "details": "Lavar banos", "usd": 10.0, "mxn": 0.0}, {"date": "2025-09-07", "type": "Retiro", "details": "Cambio de divisa", "usd": 0.0, "mxn": -760.0}, {"date": "2025-09-07", "type": "Deposito", "details": "Cambio de divisa", "usd": 41.0, "mxn": 0.0}, {"date": "2025-11-09", "type": "Deposito", "details": "Recoger Cacas", "usd": 20.0, "mxn": 0.0}, {"date": "2025-11-09", "type": "Pago", "details": "Dinsey 120", "usd": -120.0, "mxn": 0.0}, {"date": "2025-11-09", "type": "Pago", "details": "Multas Bicicleta/Croquetas", "usd": -10.0, "mxn": 0.0}, {"date": "2025-12-09", "type": "pago", "details": "audifonos", "usd": -30.0, "mxn": 0.0}, {"date": "2025-12-09", "type": "pago", "details": "multa", "usd": -15.0, "mxn": 0.0}, {"date": "2025-12-25", "type": "Deposito", "details": "abuelo", "usd": 0.0, "mxn": 500.0}, {"date": "2025-12-12", "type": "Deposito", "details": "regalo rucardo", "usd": 50.0, "mxn": 0.0}, {"date": "2025-12-25", "type": "Deposito", "details": "regalo abuela", "usd": 20.0, "mxn": 0.0}, {"date": "2026-02-15", "type": "Deposito", "details": "Cacas de Enero y 15 Feb", "usd": 20.0, "mxn": 0.0}, {"date": "2026-02-15", "type": "Retiro", "details": "Pago Control remoto", "usd": -7.5, "mxn": 0.0}, {"date": "2026-02-15", "type": "Retiro", "details": "Googles", "usd": -5.0, "mxn": 0.0}], "Sofia": [{"date": "2024-12-15", "type": "Deposito", "details": "Abuelo Richard en Nov", "usd": 0.0, "mxn": 500.0}, {"date": "2024-12-15", "type": "Deposito", "details": "Tio Tono", "usd": 0.0, "mxn": 500.0}, {"date": "2024-12-15", "type": "Deposito", "details": "Desposito en efectivo", "usd": 20.0, "mxn": 0.0}, {"date": "2024-12-15", "type": "Retiro", "details": "Juguete", "usd": -10.0, "mxn": 0.0}, {"date": "2024-12-15", "type": "Retiro", "details": "Cambio de divisa (tipo de cambio 20.12MXP x 1 USD", "usd": 0.0, "mxn": -1000.0}, {"date": "2024-12-15", "type": "Deposito", "details": "Cambio de divisa (tipo de cambio 20.12MXP x 1 USD", "usd": 49.7, "mxn": 0.0}, {"date": "2024-12-15", "type": "Deposito", "details": "Desposito en efectivo", "usd": 40.0, "mxn": 0.0}, {"date": "2024-12-24", "type": "Deposito", "details": "Deposito abuelo", "usd": 0.0, "mxn": 200.0}, {"date": "2025-01-07", "type": "Deposito", "details": "Calcomanias", "usd": 10.0, "mxn": 0.0}, {"date": "2025-01-08", "type": "Deposito", "details": "deposito", "usd": 0.0, "mxn": 50.0}, {"date": "2025-01-17", "type": "Deposito", "details": "Pago garage", "usd": 2.5, "mxn": 0.0}, {"date": "2025-01-19", "type": "Deposito", "details": "niñera", "usd": 8.0, "mxn": 0.0}, {"date": "2025-01-20", "type": "Retiro", "details": "Pago boleto de dis", "usd": -120.0, "mxn": 0.0}, {"date": "2025-01-31", "type": "Retiro", "details": "Cambio de divisa (tipo de cambio 20.67MXP x 1 USD", "usd": 0.0, "mxn": -250.0}, {"date": "2025-01-31", "type": "Deposito", "details": "Cambio de divisa (tipo de cambio 20.67MXP x 1 USD", "usd": 12.09, "mxn": 0.0}, {"date": "2025-01-31", "type": "Deposito", "details": "Dinero LA", "usd": 15.0, "mxn": 0.0}, {"date": "2025-02-01", "type": "Deposito", "details": "limpieza garage", "usd": 5.0, "mxn": 0.0}, {"date": "2025-02-09", "type": "Deposito", "details": "limpieza garage", "usd": 5.0, "mxn": 0.0}, {"date": "2025-02-16", "type": "Deposito", "details": "limpieza garage", "usd": 5.0, "mxn": 0.0}, {"date": "2025-02-17", "type": "Deposito", "details": "Disney saving", "usd": 16.0, "mxn": 0.0}, {"date": "2025-02-23", "type": "Deposito", "details": "limpieza garage", "usd": 5.0, "mxn": 0.0}, {"date": "2025-03-15", "type": "Deposito", "details": "limpieza garage", "usd": 5.0, "mxn": 0.0}, {"date": "2025-04-06", "type": "Deposito", "details": "limpieza garage", "usd": 5.0, "mxn": 0.0}, {"date": "2025-04-06", "type": "Retiro", "details": "pago seaworld", "usd": -67.0, "mxn": 0.0}, {"date": "2026-11-29", "type": "deuda", "details": "camiseta klinex", "usd": -8.5, "mxn": 0.0}, {"date": "2026-11-29", "type": "pago", "details": "limpieza garage", "usd": 10.0, "mxn": 0.0}, {"date": "2026-11-29", "type": "Deposito", "details": "dep", "usd": 19.0, "mxn": 0.0}, {"date": "2025-07-20", "type": "Deposito", "details": "", "usd": 0.0, "mxn": 300.0}, {"date": "2025-07-24", "type": "Deposito", "details": "abuelo", "usd": 100.0, "mxn": 0.0}, {"date": "2025-07-24", "type": "Deposito", "details": "ricardito regalo", "usd": 0.0, "mxn": 300.0}, {"date": "2025-07-25", "type": "Deposito", "details": "", "usd": 0.0, "mxn": 150.0}, {"date": "2025-08-02", "type": "Deposito", "details": "Gallets", "usd": 0.0, "mxn": 70.0}, {"date": "2025-08-23", "type": "ret", "details": "sol de jan", "usd": -35.0, "mxn": 0.0}, {"date": "2025-08-31", "type": "Deposio", "details": "", "usd": 5.0, "mxn": 0.0}, {"date": "2025-09-01", "type": "Deposito", "details": "Garage / Limpieza", "usd": 23.0, "mxn": 0.0}, {"date": "2025-09-07", "type": "Retiro", "details": "Tipo de Cambio", "usd": 0.0, "mxn": -820.0}, {"date": "2025-09-07", "type": "Deposito", "details": "Tipo de Cambio", "usd": 44.0, "mxn": 0.0}, {"date": "2025-11-09", "type": "Deposito", "details": "Garage / Limpieza", "usd": 20.0, "mxn": 0.0}, {"date": "2025-11-09", "type": "Deposito", "details": "Accidentes de Maple", "usd": 10.0, "mxn": 0.0}, {"date": "2025-11-09", "type": "Retiro", "details": "Pago Disney 120", "usd": -120.0, "mxn": 0.0}, {"date": "2025-11-05", "type": "Pago", "details": "Dentista", "usd": -500.0, "mxn": 0.0}, {"date": "2025-12-25", "type": "Deposito", "details": "abuelos", "usd": 0.0, "mxn": 500.0}, {"date": "2025-12-25", "type": "Deposito", "details": "regalo abuelo r", "usd": 50.0, "mxn": 0.0}, {"date": "2025-12-25", "type": "Deposio", "details": "regalo abuela", "usd": 20.0, "mxn": 0.0}, {"date": "2025-12-25", "type": "Deposio", "details": "Clau", "usd": 100.0, "mxn": 0.0}, {"date": "2026-02-15", "type": "Deposito", "details": "Garage Enero y Feb", "usd": 20.0, "mxn": 0.0}, {"date": "2026-04-04", "type": "Deposito", "details": "garage marzo al 4 de abril", "usd": 20.0, "mxn": 0.0}, {"date": "2026-06-11", "type": "Deposio", "details": "Calificacioned", "usd": 300.0, "mxn": 0.0}, {"date": "2026-07-22", "type": "Deposito", "details": "Dinero cumple (Clau Edgar)", "usd": 115.0, "mxn": 0.0}, {"date": "2026-07-22", "type": "Retiro", "details": "Multa", "usd": -35.0, "mxn": 0.0}, {"date": "2026-08-01", "type": "Retiro", "details": "Audifonos Owala", "usd": -60.0, "mxn": 0.0}, {"date": "2026-10-01", "type": "Retiro", "details": "Celular", "usd": -180.0, "mxn": 0.0}, {"date": "2026-11-01", "type": "Pago", "details": "Garage", "usd": 20.0, "mxn": 0.0}, {"date": "2026-11-01", "type": "Pago", "details": "Cumple Nina Esme", "usd": 0.0, "mxn": 1000.0}, {"date": "2026-11-01", "type": "Cambio MXN to USD", "details": "Cambio MXN to USD", "usd": 76.15, "mxn": -1500.0}], "Fernanda": [{"date": "2025-01-02", "type": "Deposito", "details": "Loteria y abuelo", "usd": 0.0, "mxn": 150.0}, {"date": "2025-02-01", "type": "Deposito", "details": "Ricardo", "usd": 1.0, "mxn": 0.0}, {"date": "2025-09-03", "type": "Deposito", "details": "Limpieza", "usd": 2.0, "mxn": 0.0}, {"date": "2025-12-25", "type": "deposito", "details": "abuelo", "usd": 0.0, "mxn": 700.0}, {"date": "2025-12-25", "type": "depositoy", "details": "abuelos nav", "usd": 75.0, "mxn": 0.0}]};
+
+    const memoryStore = {};
+    function safeGet(key) {
+      try {
+        const v = window.localStorage.getItem(key);
+        if (v !== null) return v;
+      } catch (e) {}
+      return memoryStore[key] || null;
+    }
+    function safeSet(key, val) {
+      memoryStore[key] = val;
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    const STORAGE_KEY = 'banco_salvatierra_v3';
+    const GH_CONFIG_KEY = 'banco_salvatierra_gh_cfg';
+    const EMERGENCY_USD = 50.0;
+    const ADMIN_PIN = '1234';
+
+    const I18N = {
+      es: {
+        brandSub: 'Banca Familiar • Ahorro e Intereses',
+        switchUser: '👥 Usuarios',
+        locked: '🔒 Modo Banco',
+        unlocked: '🔓 Banco Activo',
+        welcomeTitle: 'Bienvenido a Banco Salvatierra',
+        welcomeSub: 'Selecciona tu perfil para consultar tu saldo, movimientos e intereses ganados.',
+        usdBal: 'Saldo en Dólares (USD)',
+        mxnBal: 'Saldo en Pesos (MXN)',
+        availUsd: 'Disponible para Gastar (USD)',
+        emergFund: 'Fondo de Emergencia ($50 USD)',
+        interestEarned: 'Interés Ganado (Acumulado)',
+        currentApy: 'Tasa Anual Actual (APY)',
+        txHistory: 'Historial de Movimientos',
+        simulator: 'Simulador de Intereses',
+        rateLog: 'Historial de Tasas Variables',
+        newTx: '+ Nuevo Movimiento',
+        changeRate: '📈 Cambiar Tasa',
+        syncGh: '☁️ Sync GitHub',
+        exportCsv: '📥 Exportar CSV',
+        resetData: '↺ Restaurar Excel Original',
+        date: 'Fecha',
+        type: 'Tipo',
+        details: 'Detalles',
+        usd: 'USD',
+        mxn: 'MXN',
+        balUsd: 'Saldo USD',
+        balMxn: 'Saldo MXN',
+        actions: 'Acciones',
+        filterAll: 'Todos',
+        filterDep: 'Depósitos',
+        filterRet: 'Retiros / Pagos',
+        filterInt: 'Intereses',
+        simSub: 'Calcula cuánto ganarías dejando tus ahorros en Banco Salvatierra.',
+        simAmount: 'Monto a ahorrar',
+        simMonths: 'Meses',
+        simCurrency: 'Moneda',
+        adminOverview: 'Resumen General — Banco Salvatierra',
+        adminSub: 'Vista consolidada de cuentas, fondos de emergencia e intereses automáticos mensuales.'
+      },
+      en: {
+        brandSub: 'Family Banking • Savings & Interest',
+        switchUser: '👥 Profiles',
+        locked: '🔒 Bank Mode',
+        unlocked: '🔓 Bank Unlocked',
+        welcomeTitle: 'Welcome to Banco Salvatierra',
+        welcomeSub: 'Select your profile to view your balance, transactions, and earned interest.',
+        usdBal: 'US Dollar Balance (USD)',
+        mxnBal: 'Mexican Peso Balance (MXN)',
+        availUsd: 'Available to Spend (USD)',
+        emergFund: 'Emergency Fund ($50 USD)',
+        interestEarned: 'Interest Earned (Total)',
+        currentApy: 'Current Annual Rate (APY)',
+        txHistory: 'Transaction History',
+        simulator: 'Interest Simulator',
+        rateLog: 'Variable Interest Rate History',
+        newTx: '+ New Transaction',
+        changeRate: '📈 Change Rate',
+        syncGh: '☁️ GitHub Sync',
+        exportCsv: '📥 Export CSV',
+        resetData: '↺ Reset Original Excel',
+        date: 'Date',
+        type: 'Type',
+        details: 'Details',
+        usd: 'USD',
+        mxn: 'MXN',
+        balUsd: 'USD Bal',
+        balMxn: 'MXN Bal',
+        actions: 'Actions',
+        filterAll: 'All',
+        filterDep: 'Deposits',
+        filterRet: 'Withdrawals / Payments',
+        filterInt: 'Interest',
+        simSub: 'See how much your savings will grow in Banco Salvatierra.',
+        simAmount: 'Savings amount',
+        simMonths: 'Months',
+        simCurrency: 'Currency',
+        adminOverview: 'Family Overview — Banco Salvatierra',
+        adminSub: 'Consolidated view of all accounts, emergency cushions, and automated monthly interest.'
+      }
+    };
+
+    let state = {
+      lang: 'es',
+      currentUser: null,
+      ricardoArchive: false,
+      isAdminUnlocked: false,
+      txFilter: 'all',
+      simAmount: 100,
+      simMonths: 12,
+      simCurrency: 'USD',
+      accounts: {},
+      rateHistory: [],
+      updatedAt: null,
+      syncStatus: 'local',
+      ghConfig: {
+        owner: 'ricsal',
+        repo: 'banco-salvatierra',
+        branch: 'main',
+        path: 'data.json',
+        token: ''
+      }
+    };
+
+    function loadGhConfig() {
+      const saved = safeGet(GH_CONFIG_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          state.ghConfig = { ...state.ghConfig, ...parsed };
+        } catch (e) {}
+      }
+      try {
+        const host = window.location.hostname;
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (host.endsWith('.github.io')) {
+          state.ghConfig.owner = host.split('.')[0];
+          if (pathParts.length > 0) state.ghConfig.repo = pathParts[0];
+        }
+      } catch (e) {}
+    }
+
+    function saveGhConfig() {
+      safeSet(GH_CONFIG_KEY, JSON.stringify(state.ghConfig));
+    }
+
+    function cloneInitialAccounts() {
+      const out = {};
+      Object.keys(INITIAL_DATA).forEach(acc => {
+        out[acc] = INITIAL_DATA[acc].map((row, idx) => ({
+          id: acc.replace(/\s+/g, '_') + '_' + idx + '_' + Math.random().toString(36).slice(2, 6),
+          date: row.date,
+          type: row.type,
+          details: row.details,
+          usd: Number(row.usd) || 0,
+          mxn: Number(row.mxn) || 0,
+          autoInterest: false
+        }));
+      });
+      return out;
+    }
+
+    function loadState() {
+      loadGhConfig();
+      const saved = safeGet(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.accounts && parsed.rateHistory) {
+            state.accounts = parsed.accounts;
+            state.rateHistory = parsed.rateHistory;
+            state.lang = parsed.lang || 'es';
+            state.updatedAt = parsed.updatedAt || null;
+            return;
+          }
+        } catch (e) {}
+      }
+      state.accounts = cloneInitialAccounts();
+      state.rateHistory = [
+        { date: '2025-01-01', rate: 5.0, note: 'Tasa inicial Banco Salvatierra (5.0% APY)' }
+      ];
+      runMonthlyInterestAutomation();
+      persistState(false);
+    }
+
+    function persistState(shouldPushToGitHub = true) {
+      state.updatedAt = new Date().toISOString();
+      safeSet(STORAGE_KEY, JSON.stringify({
+        lang: state.lang,
+        accounts: state.accounts,
+        rateHistory: state.rateHistory,
+        updatedAt: state.updatedAt
+      }));
+      if (shouldPushToGitHub && state.ghConfig.token) {
+        pushToGitHub();
+      }
+    }
+
+    function setSyncBadge(status, label) {
+      state.syncStatus = status;
+      const el = document.getElementById('syncBadge');
+      if (!el) return;
+      el.textContent = label;
+      if (status === 'synced') {
+        el.style.background = '#dcfce7';
+        el.style.color = '#15803d';
+        el.style.borderColor = '#bbf7d0';
+      } else if (status === 'syncing') {
+        el.style.background = '#fef3c7';
+        el.style.color = '#b45309';
+        el.style.borderColor = '#fde68a';
+      } else if (status === 'error') {
+        el.style.background = '#fee2e2';
+        el.style.color = '#b91c1c';
+        el.style.borderColor = '#fecaca';
+      } else {
+        el.style.background = '#f8fafc';
+        el.style.color = '#64748b';
+        el.style.borderColor = '#e2e8f0';
+      }
+    }
+
+    async function pullFromGitHub(manual = false) {
+      const { owner, repo, branch, path } = state.ghConfig;
+      if (!owner || !repo || !path) return;
+      setSyncBadge('syncing', '⏳ Sincronizando...');
+      try {
+        const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${path}?t=${Date.now()}`;
+        const res = await fetch(rawUrl, { cache: 'no-store' });
+        if (!res.ok) {
+          if (res.status === 404) {
+            setSyncBadge('local', state.ghConfig.token ? '☁️ Listo para publicar' : '☁️ Sin data.json');
+            if (manual) showGhModalStatus('Aún no existe data.json en el repositorio. Haz clic en "Guardar y Publicar" para crearlo.', 'var(--warn)');
+            return;
+          }
+          throw new Error('HTTP ' + res.status);
+        }
+        const remote = await res.json();
+        if (remote && remote.accounts && remote.rateHistory) {
+          state.accounts = remote.accounts;
+          state.rateHistory = remote.rateHistory;
+          state.updatedAt = remote.updatedAt || new Date().toISOString();
+          safeSet(STORAGE_KEY, JSON.stringify({
+            lang: state.lang,
+            accounts: state.accounts,
+            rateHistory: state.rateHistory,
+            updatedAt: state.updatedAt
+          }));
+          setSyncBadge('synced', '☁️ Sincronizado');
+          if (manual) showGhModalStatus('✅ Datos cargados correctamente desde GitHub.', 'var(--success)');
+          render();
+        }
+      } catch (e) {
+        setSyncBadge('local', '☁️ Modo Local');
+        if (manual) showGhModalStatus('⚠️ No se pudo leer desde GitHub: ' + e.message, 'var(--danger)');
+      }
+    }
+
+    async function pushToGitHub() {
+      const { owner, repo, branch, path, token } = state.ghConfig;
+      if (!owner || !repo || !path || !token) return false;
+      setSyncBadge('syncing', '⏳ Publicando...');
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
+      try {
+        let sha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (getRes.ok) {
+          const meta = await getRes.json();
+          sha = meta.sha;
+        }
+
+        const payloadObj = {
+          updatedAt: state.updatedAt || new Date().toISOString(),
+          rateHistory: state.rateHistory,
+          accounts: state.accounts
+        };
+        const jsonStr = JSON.stringify(payloadObj, null, 2);
+        const bytes = new TextEncoder().encode(jsonStr);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        const b64 = btoa(bin);
+
+        const body = {
+          message: `Actualizar Banco Salvatierra (${new Date().toISOString().slice(0, 16)})`,
+          content: b64,
+          branch
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || ('HTTP ' + putRes.status));
+        }
+        setSyncBadge('synced', '☁️ Publicado en GitHub');
+        return true;
+      } catch (e) {
+        setSyncBadge('error', '⚠️ Error Sync');
+        showGhModalStatus('❌ Error al publicar en GitHub: ' + e.message, 'var(--danger)');
+        return false;
+      }
+    }
+
+    function openGhModal() {
+      document.getElementById('ghOwner').value = state.ghConfig.owner || 'ricsal';
+      document.getElementById('ghRepo').value = state.ghConfig.repo || 'banco-salvatierra';
+      document.getElementById('ghBranch').value = state.ghConfig.branch || 'main';
+      document.getElementById('ghPath').value = state.ghConfig.path || 'data.json';
+      document.getElementById('ghToken').value = state.ghConfig.token || '';
+      document.getElementById('ghModalStatus').style.display = 'none';
+      document.getElementById('ghModal').classList.add('open');
+    }
+
+    function showGhModalStatus(msg, color) {
+      const el = document.getElementById('ghModalStatus');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.color = color || 'var(--text)';
+      el.style.display = 'block';
+    }
+
+    async function saveGhConfigAndPush() {
+      state.ghConfig.owner = document.getElementById('ghOwner').value.trim() || 'ricsal';
+      state.ghConfig.repo = document.getElementById('ghRepo').value.trim() || 'banco-salvatierra';
+      state.ghConfig.branch = document.getElementById('ghBranch').value.trim() || 'main';
+      state.ghConfig.path = document.getElementById('ghPath').value.trim() || 'data.json';
+      state.ghConfig.token = document.getElementById('ghToken').value.trim();
+      saveGhConfig();
+      if (!state.ghConfig.token) {
+        showGhModalStatus('⚠️ Ingresa tu Personal Access Token para poder publicar en GitHub.', 'var(--danger)');
+        return;
+      }
+      showGhModalStatus('⏳ Publicando datos actuales en GitHub...', 'var(--warn)');
+      const ok = await pushToGitHub();
+      if (ok) {
+        showGhModalStatus('✅ ¡Publicado! Ahora Chrome, Edge y tus hijos verán exactamente estos datos.', 'var(--success)');
+        setTimeout(() => closeModal('ghModal'), 1200);
+      }
+    }
+
+    function getRateForDate(dateStr) {
+      const sorted = [...state.rateHistory].sort((a, b) => a.date.localeCompare(b.date));
+      let active = sorted.length ? sorted[0].rate : 5.0;
+      for (const r of sorted) {
+        if (r.date <= dateStr) active = r.rate;
+      }
+      return active;
+    }
+
+    function getCurrentRate() {
+      if (!state.rateHistory.length) return 5.0;
+      const sorted = [...state.rateHistory].sort((a, b) => a.date.localeCompare(b.date));
+      return sorted[sorted.length - 1].rate;
+    }
+
+    function runMonthlyInterestAutomation() {
+      const activeAccounts = ['Ricardo 2026', 'Sofia', 'Fernanda'];
+      const now = new Date();
+      const currentYm = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+
+      activeAccounts.forEach(acc => {
+        if (!state.accounts[acc]) return;
+        state.accounts[acc] = state.accounts[acc].filter(t => !t.autoInterest);
+        const txs = [...state.accounts[acc]].sort((a, b) => a.date.localeCompare(b.date));
+        if (!txs.length) return;
+
+        const firstDate = new Date(txs[0].date + 'T00:00:00');
+        let y = firstDate.getFullYear();
+        let m = firstDate.getMonth();
+
+        while (true) {
+          const ym = y + '-' + String(m + 1).padStart(2, '0');
+          if (ym >= currentYm) break;
+
+          const daysInMonth = new Date(y, m + 1, 0).getDate();
+          let sumUsd = 0;
+          let sumMxn = 0;
+
+          for (let d = 1; d <= daysInMonth; d++) {
+            const dayStr = ym + '-' + String(d).padStart(2, '0');
+            let balUsd = 0;
+            let balMxn = 0;
+            for (const t of txs) {
+              if (t.date <= dayStr) {
+                balUsd += Number(t.usd) || 0;
+                balMxn += Number(t.mxn) || 0;
+              }
+            }
+            if (balUsd > 0) sumUsd += balUsd;
+            if (balMxn > 0) sumMxn += balMxn;
+          }
+
+          const avgUsd = sumUsd / daysInMonth;
+          const avgMxn = sumMxn / daysInMonth;
+          const lastDayStr = ym + '-' + String(daysInMonth).padStart(2, '0');
+          const annualRate = getRateForDate(lastDayStr);
+          const monthlyRate = (annualRate / 100) / 12;
+
+          const intUsd = Math.round(avgUsd * monthlyRate * 100) / 100;
+          const intMxn = Math.round(avgMxn * monthlyRate * 100) / 100;
+
+          if (intUsd >= 0.01 || intMxn >= 0.01) {
+            state.accounts[acc].push({
+              id: 'auto_int_' + acc.replace(/\s+/g, '_') + '_' + ym,
+              date: lastDayStr,
+              type: 'Interes',
+              details: `Interés mensual (${annualRate}% APY • Prom: $${avgUsd.toFixed(2)} USD / $${avgMxn.toFixed(0)} MXN)`,
+              usd: intUsd,
+              mxn: intMxn,
+              autoInterest: true
+            });
+          }
+
+          m++;
+          if (m > 11) { m = 0; y++; }
+        }
+      });
+    }
+
+    function fmtUsd(v) {
+      const n = Number(v) || 0;
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtMxn(v) {
+      const n = Number(v) || 0;
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.abs(n).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getAccountSummary(accName) {
+      const list = [...(state.accounts[accName] || [])].sort((a, b) => a.date.localeCompare(b.date));
+      let usd = 0, mxn = 0, intUsd = 0, intMxn = 0;
+      const enriched = list.map(t => {
+        usd = Math.round((usd + (Number(t.usd) || 0)) * 100) / 100;
+        mxn = Math.round((mxn + (Number(t.mxn) || 0)) * 100) / 100;
+        if (t.type.toLowerCase().includes('interes')) {
+          intUsd = Math.round((intUsd + (Number(t.usd) || 0)) * 100) / 100;
+          intMxn = Math.round((intMxn + (Number(t.mxn) || 0)) * 100) / 100;
+        }
+        return { ...t, runUsd: usd, runMxn: mxn };
+      });
+      const availUsd = Math.round((usd - EMERGENCY_USD) * 100) / 100;
+      return { usd, mxn, availUsd, intUsd, intMxn, rows: enriched };
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || key;
+    }
+
+    function selectUser(u) {
+      state.currentUser = u;
+      state.txFilter = 'all';
+      try {
+        const url = new URL(window.location.href);
+        if (u) url.searchParams.set('user', u);
+        else url.searchParams.delete('user');
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {}
+      render();
+    }
+
+    function goHome() {
+      selectUser(null);
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === 'es' ? 'en' : 'es';
+      persistState(false);
+      render();
+    }
+
+    function openPinModal() {
+      if (state.isAdminUnlocked) {
+        state.isAdminUnlocked = false;
+        render();
+        return;
+      }
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').style.display = 'none';
+      document.getElementById('pinModal').classList.add('open');
+      setTimeout(() => document.getElementById('pinInput').focus(), 50);
+    }
+
+    function submitPin() {
+      const val = document.getElementById('pinInput').value.trim();
+      if (val === ADMIN_PIN) {
+        state.isAdminUnlocked = true;
+        closeModal('pinModal');
+        render();
+      } else {
+        const err = document.getElementById('pinError');
+        err.textContent = state.lang === 'es' ? 'PIN incorrecto (usa 1234).' : 'Incorrect PIN (use 1234).';
+        err.style.display = 'block';
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openConfirmModal(title, msg, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMsg').textContent = msg;
+      const btn = document.getElementById('confirmYesBtn');
+      btn.onclick = () => {
+        closeModal('confirmModal');
+        onConfirm();
+      };
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    function openAddTxModal(defaultAcc) {
+      document.getElementById('txEditId').value = '';
+      document.getElementById('txModalTitle').textContent = state.lang === 'es' ? '➕ Nuevo Movimiento' : '➕ New Transaction';
+      document.getElementById('txAccount').value = defaultAcc || 'Ricardo 2026';
+      document.getElementById('txDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('txType').value = 'Deposito';
+      document.getElementById('txDetails').value = '';
+      document.getElementById('txUsd').value = '';
+      document.getElementById('txMxn').value = '';
+      document.getElementById('txModal').classList.add('open');
+    }
+
+    function openEditTxModal(accName, txId) {
+      const tx = (state.accounts[accName] || []).find(x => x.id === txId);
+      if (!tx) return;
+      document.getElementById('txEditId').value = tx.id;
+      document.getElementById('txModalTitle').textContent = state.lang === 'es' ? '✏️ Editar Movimiento' : '✏️ Edit Transaction';
+      document.getElementById('txAccount').value = accName;
+      document.getElementById('txDate').value = tx.date;
+      const normType = tx.type.toLowerCase();
+      let selType = 'Deposito';
+      if (normType.includes('ret')) selType = 'Retiro';
+      else if (normType.includes('pago')) selType = 'Pago';
+      else if (normType.includes('multa')) selType = 'Multa';
+      else if (normType.includes('deuda')) selType = 'Deuda';
+      else if (normType.includes('cambio')) selType = 'Cambio';
+      else if (normType.includes('interes')) selType = 'Interes';
+      document.getElementById('txType').value = selType;
+      document.getElementById('txDetails').value = tx.details;
+      document.getElementById('txUsd').value = tx.usd !== 0 ? tx.usd : '';
+      document.getElementById('txMxn').value = tx.mxn !== 0 ? tx.mxn : '';
+      document.getElementById('txModal').classList.add('open');
+    }
+
+    function saveTx() {
+      const editId = document.getElementById('txEditId').value;
+      const acc = document.getElementById('txAccount').value;
+      const date = document.getElementById('txDate').value || new Date().toISOString().slice(0, 10);
+      const type = document.getElementById('txType').value;
+      const details = document.getElementById('txDetails').value.trim() || type;
+      let usd = parseFloat(document.getElementById('txUsd').value) || 0;
+      let mxn = parseFloat(document.getElementById('txMxn').value) || 0;
+
+      const isOutflow = ['Retiro', 'Pago', 'Multa', 'Deuda'].includes(type);
+      const isInflow = ['Deposito', 'Interes'].includes(type);
+      if (isOutflow) {
+        if (usd > 0) usd = -usd;
+        if (mxn > 0) mxn = -mxn;
+      } else if (isInflow) {
+        if (usd < 0) usd = Math.abs(usd);
+        if (mxn < 0) mxn = Math.abs(mxn);
+      }
+
+      if (editId) {
+        Object.keys(state.accounts).forEach(k => {
+          state.accounts[k] = state.accounts[k].filter(x => x.id !== editId);
+        });
+      }
+
+      state.accounts[acc].push({
+        id: editId || ('tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        date,
+        type,
+        details,
+        usd: Math.round(usd * 100) / 100,
+        mxn: Math.round(mxn * 100) / 100,
+        autoInterest: false
+      });
+
+      runMonthlyInterestAutomation();
+      persistState(true);
+      closeModal('txModal');
+      render();
+    }
+
+    function deleteTx(accName, txId) {
+      openConfirmModal(
+        state.lang === 'es' ? 'Eliminar Movimiento' : 'Delete Transaction',
+        state.lang === 'es' ? '¿Seguro que deseas eliminar este movimiento?' : 'Are you sure you want to delete this transaction?',
+        () => {
+          state.accounts[accName] = (state.accounts[accName] || []).filter(x => x.id !== txId);
+          runMonthlyInterestAutomation();
+          persistState(true);
+          render();
+        }
+      );
+    }
+
+    function openRateModal() {
+      document.getElementById('newRateVal').value = getCurrentRate();
+      document.getElementById('newRateDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('newRateNote').value = '';
+      document.getElementById('rateModal').classList.add('open');
+    }
+
+    function saveNewRate() {
+      const rate = parseFloat(document.getElementById('newRateVal').value);
+      const date = document.getElementById('newRateDate').value || new Date().toISOString().slice(0, 10);
+      const note = document.getElementById('newRateNote').value.trim() || 'Actualización de tasa APY';
+      if (isNaN(rate) || rate < 0) return;
+      state.rateHistory.push({ date, rate, note });
+      runMonthlyInterestAutomation();
+      persistState(true);
+      closeModal('rateModal');
+      render();
+    }
+
+    function exportCsv() {
+      const rows = [['Cuenta', 'Fecha', 'Tipo', 'Detalles', 'USD', 'MXN', 'AutoInteres']];
+      Object.keys(state.accounts).forEach(acc => {
+        const sorted = [...state.accounts[acc]].sort((a, b) => a.date.localeCompare(b.date));
+        sorted.forEach(t => {
+          rows.push([acc, t.date, t.type, `"${(t.details || '').replace(/"/g, '""')}"`, t.usd, t.mxn, t.autoInterest ? 'SI' : 'NO']);
+        });
+      });
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Banco_Salvatierra_Actualizado.csv';
+      link.click();
+    }
+
+    function resetAllData() {
+      openConfirmModal(
+        state.lang === 'es' ? 'Restaurar Excel Original' : 'Reset Original Excel',
+        state.lang === 'es' ? '¿Restaurar todos los datos originales del archivo Excel?' : 'Reset all accounts back to the original Excel data?',
+        () => {
+          state.accounts = cloneInitialAccounts();
+          state.rateHistory = [{ date: '2025-01-01', rate: 5.0, note: 'Tasa inicial Banco Salvatierra (5.0% APY)' }];
+          runMonthlyInterestAutomation();
+          persistState(true);
+          render();
+        }
+      );
+    }
+
+    function updateSim() {
+      const amtInput = document.getElementById('simAmtInput');
+      if (!amtInput) return;
+      const amt = parseFloat(amtInput.value) || 0;
+      const mos = parseInt(document.getElementById('simMosInput').value, 10) || 1;
+      const cur = document.getElementById('simCurInput').value;
+      state.simAmount = amt;
+      state.simMonths = mos;
+      state.simCurrency = cur;
+      const apy = getCurrentRate() / 100;
+      const earned = amt * (Math.pow(1 + apy / 12, mos) - 1);
+      const total = amt + earned;
+      const fmt = cur === 'USD' ? fmtUsd : fmtMxn;
+      document.getElementById('simOutput').innerHTML = `
+        <div style="font-size:1.35rem;font-weight:800;color:var(--success)">+${fmt(earned)} ${cur}</div>
+        <div style="font-size:0.85rem;color:var(--muted)">Total final: <strong>${fmt(total)} ${cur}</strong> (${getCurrentRate()}% APY)</div>
+      `;
+    }
+
+    function renderProfilePicker() {
+      const rSum = getAccountSummary('Ricardo 2026');
+      const sSum = getAccountSummary('Sofia');
+      const fSum = getAccountSummary('Fernanda');
+
+      return `
+        <div style="text-align:center;max-width:620px;margin:20px auto 28px">
+          <h1 style="margin:0 0 8px;font-size:1.85rem">${t('welcomeTitle')}</h1>
+          <p style="margin:0;color:var(--muted)">${t('welcomeSub')}</p>
+        </div>
+        <div class="grid-4">
+          <div class="card profile-card" onclick="selectUser('ricardo')">
+            <div class="avatar" style="background:linear-gradient(135deg,#0284c7,#2563eb)">R</div>
+            <h2 style="margin:0 0 4px;font-size:1.25rem">Ricardo</h2>
+            <div class="badge badge-blue">Cuenta 2026</div>
+            <div style="margin-top:14px;font-size:1.25rem;font-weight:800">${fmtUsd(rSum.usd)} <span style="font-size:0.78rem;color:var(--muted)">USD</span></div>
+            <div style="font-size:0.9rem;color:var(--muted)">${fmtMxn(rSum.mxn)} MXN</div>
+          </div>
+
+          <div class="card profile-card" onclick="selectUser('sofia')">
+            <div class="avatar" style="background:linear-gradient(135deg,#db2777,#9333ea)">S</div>
+            <h2 style="margin:0 0 4px;font-size:1.25rem">Sofia</h2>
+            <div class="badge badge-teal">Cuenta Ahorro</div>
+            <div style="margin-top:14px;font-size:1.25rem;font-weight:800">${fmtUsd(sSum.usd)} <span style="font-size:0.78rem;color:var(--muted)">USD</span></div>
+            <div style="font-size:0.9rem;color:var(--muted)">${fmtMxn(sSum.mxn)} MXN</div>
+          </div>
+
+          <div class="card profile-card" onclick="selectUser('fernanda')">
+            <div class="avatar" style="background:linear-gradient(135deg,#059669,#0d9488)">F</div>
+            <h2 style="margin:0 0 4px;font-size:1.25rem">Fernanda</h2>
+            <div class="badge badge-green">Cuenta Ahorro</div>
+            <div style="margin-top:14px;font-size:1.25rem;font-weight:800">${fmtUsd(fSum.usd)} <span style="font-size:0.78rem;color:var(--muted)">USD</span></div>
+            <div style="font-size:0.9rem;color:var(--muted)">${fmtMxn(fSum.mxn)} MXN</div>
+          </div>
+
+          <div class="card profile-card" onclick="selectUser('admin')">
+            <div class="avatar" style="background:linear-gradient(135deg,#334155,#0f172a)">🏦</div>
+            <h2 style="margin:0 0 4px;font-size:1.25rem">Admin (Papá)</h2>
+            <div class="badge badge-amber">Vista General</div>
+            <div style="margin-top:14px;font-size:1.25rem;font-weight:800">${fmtUsd(rSum.usd + sSum.usd + fSum.usd)} <span style="font-size:0.78rem;color:var(--muted)">USD</span></div>
+            <div style="font-size:0.9rem;color:var(--muted)">${fmtMxn(rSum.mxn + sSum.mxn + fSum.mxn)} MXN</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKidView(kidKey) {
+      const map = {
+        ricardo: { name: 'Ricardo', acc: state.ricardoArchive ? 'Ricardo 2025' : 'Ricardo 2026', color: '#2563eb' },
+        sofia: { name: 'Sofia', acc: 'Sofia', color: '#db2777' },
+        fernanda: { name: 'Fernanda', acc: 'Fernanda', color: '#059669' }
+      };
+      const info = map[kidKey];
+      const sum = getAccountSummary(info.acc);
+      const emergPct = Math.max(0, Math.min(100, (sum.usd / EMERGENCY_USD) * 100));
+      const apy = getCurrentRate();
+
+      let filteredRows = [...sum.rows].reverse();
+      if (state.txFilter === 'dep') filteredRows = filteredRows.filter(r => r.usd > 0 || r.mxn > 0);
+      if (state.txFilter === 'ret') filteredRows = filteredRows.filter(r => r.usd < 0 || r.mxn < 0);
+      if (state.txFilter === 'int') filteredRows = filteredRows.filter(r => r.type.toLowerCase().includes('interes'));
+
+      const canEdit = state.isAdminUnlocked;
+
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+          <div>
+            <h1 style="margin:0;font-size:1.65rem">Hola, ${info.name} 👋</h1>
+            <div style="color:var(--muted);font-size:0.9rem">Cuenta personal • Tasa actual: <strong>${apy}% APY</strong> (interés mensual automático)</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${kidKey === 'ricardo' ? `
+              <button class="btn btn-sm ${!state.ricardoArchive ? 'btn-primary' : ''}" onclick="state.ricardoArchive=false;render()">2026 Actual</button>
+              <button class="btn btn-sm ${state.ricardoArchive ? 'btn-primary' : ''}" onclick="state.ricardoArchive=true;render()">Archivo 2025</button>
+            ` : ''}
+            ${canEdit ? `<button class="btn btn-primary btn-sm" onclick="openAddTxModal('${info.acc}')">${t('newTx')}</button>` : ''}
+          </div>
+        </div>
+
+        ${sum.usd < EMERGENCY_USD ? `
+          <div class="alert alert-warn">
+            ⚠️ <strong>Fondo de Emergencia ($50.00 USD):</strong> Tu saldo actual es <strong>${fmtUsd(sum.usd)} USD</strong>. Te faltan <strong>${fmtUsd(EMERGENCY_USD - sum.usd)} USD</strong> para completar tu colchón de emergencia antes de gastar.
+          </div>
+        ` : ''}
+
+        <div class="grid-4" style="margin-bottom:20px">
+          <div class="card">
+            <div class="stat-label">${t('usdBal')}</div>
+            <div class="stat-value">${fmtUsd(sum.usd)}</div>
+            <div class="stat-sub">En cuenta ${info.acc}</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">${t('mxnBal')}</div>
+            <div class="stat-value">${fmtMxn(sum.mxn)}</div>
+            <div class="stat-sub">Pesos Mexicanos</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">${t('availUsd')}</div>
+            <div class="stat-value ${sum.availUsd >= 0 ? 'pos' : 'neg'}">${fmtUsd(Math.max(0, sum.availUsd))}</div>
+            <div class="stat-sub">${t('emergFund')}</div>
+            <div class="progress-wrap">
+              <div class="progress-bar" style="width:${emergPct}%;background:${emergPct >= 100 ? '#16a34a' : '#f59e0b'}"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="stat-label">${t('interestEarned')}</div>
+            <div class="stat-value pos">+${fmtUsd(sum.intUsd)}</div>
+            <div class="stat-sub">+${fmtMxn(sum.intMxn)} MXN • ${apy}% APY</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px">
+          <div class="card">
+            <h3 class="section-title">🧮 ${t('simulator')}</h3>
+            <p class="section-sub">${t('simSub')}</p>
+            <div class="row-2">
+              <div class="form-group">
+                <label>${t('simAmount')}</label>
+                <input type="number" id="simAmtInput" class="form-control" value="${state.simAmount}" oninput="updateSim()" />
+              </div>
+              <div class="row-2">
+                <div class="form-group">
+                  <label>${t('simMonths')}</label>
+                  <input type="number" id="simMosInput" class="form-control" value="${state.simMonths}" min="1" max="60" oninput="updateSim()" />
+                </div>
+                <div class="form-group">
+                  <label>${t('simCurrency')}</label>
+                  <select id="simCurInput" class="form-control" onchange="updateSim()">
+                    <option value="USD" ${state.simCurrency==='USD'?'selected':''}>USD</option>
+                    <option value="MXN" ${state.simCurrency==='MXN'?'selected':''}>MXN</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div id="simOutput" style="padding:10px 12px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border)"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">📈 ${t('rateLog')}</h3>
+            <p class="section-sub">Tasa variable aplicada automáticamente al Saldo Promedio Diario mensual.</p>
+            <div class="table-wrap" style="max-height:175px">
+              <table>
+                <thead><tr><th>Fecha</th><th>APY %</th><th>Nota</th></tr></thead>
+                <tbody>
+                  ${[...state.rateHistory].reverse().map(r => `
+                    <tr>
+                      <td>${r.date}</td>
+                      <td><span class="badge badge-teal">${r.rate}%</span></td>
+                      <td>${r.note}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <div>
+              <h3 class="section-title">${t('txHistory')} (${filteredRows.length})</h3>
+              <p class="section-sub" style="margin:0">Ordenado del movimiento más reciente al más antiguo</p>
+            </div>
+            <div class="pill-filter">
+              <button class="btn btn-sm ${state.txFilter==='all'?'btn-primary':''}" onclick="state.txFilter='all';render()">${t('filterAll')}</button>
+              <button class="btn btn-sm ${state.txFilter==='dep'?'btn-primary':''}" onclick="state.txFilter='dep';render()">${t('filterDep')}</button>
+              <button class="btn btn-sm ${state.txFilter==='ret'?'btn-primary':''}" onclick="state.txFilter='ret';render()">${t('filterRet')}</button>
+              <button class="btn btn-sm ${state.txFilter==='int'?'btn-primary':''}" onclick="state.txFilter='int';render()">${t('filterInt')}</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${t('date')}</th>
+                  <th>${t('type')}</th>
+                  <th>${t('details')}</th>
+                  <th class="num">${t('usd')}</th>
+                  <th class="num">${t('mxn')}</th>
+                  <th class="num">${t('balUsd')}</th>
+                  <th class="num">${t('balMxn')}</th>
+                  ${canEdit ? `<th>${t('actions')}</th>` : ''}
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredRows.map(r => `
+                  <tr>
+                    <td style="white-space:nowrap">${r.date}</td>
+                    <td>
+                      <span class="badge ${r.autoInterest ? 'badge-teal' : (r.usd < 0 || r.mxn < 0 ? 'badge-red' : 'badge-green')}">
+                        ${r.type}
+                      </span>
+                    </td>
+                    <td>${r.details || '-'}</td>
+                    <td class="num ${r.usd > 0 ? 'pos' : (r.usd < 0 ? 'neg' : '')}">${r.usd !== 0 ? fmtUsd(r.usd) : '-'}</td>
+                    <td class="num ${r.mxn > 0 ? 'pos' : (r.mxn < 0 ? 'neg' : '')}">${r.mxn !== 0 ? fmtMxn(r.mxn) : '-'}</td>
+                    <td class="num">${fmtUsd(r.runUsd)}</td>
+                    <td class="num">${fmtMxn(r.runMxn)}</td>
+                    ${canEdit ? `
+                      <td style="white-space:nowrap">
+                        ${!r.autoInterest ? `
+                          <button class="btn btn-sm" onclick="openEditTxModal('${info.acc}','${r.id}')" title="Editar">✏️</button>
+                          <button class="btn btn-sm btn-danger" onclick="deleteTx('${info.acc}','${r.id}')" title="Eliminar">🗑️</button>
+                        ` : '<span style="font-size:0.75rem;color:var(--muted)">Auto</span>'}
+                      </td>
+                    ` : ''}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminView() {
+      const rSum = getAccountSummary('Ricardo 2026');
+      const sSum = getAccountSummary('Sofia');
+      const fSum = getAccountSummary('Fernanda');
+      const apy = getCurrentRate();
+      const canEdit = state.isAdminUnlocked;
+
+      const allRecent = [];
+      ['Ricardo 2026', 'Sofia', 'Fernanda'].forEach(acc => {
+        (state.accounts[acc] || []).forEach(tx => {
+          allRecent.push({ ...tx, acc });
+        });
+      });
+      allRecent.sort((a, b) => b.date.localeCompare(a.date));
+
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+          <div>
+            <h1 style="margin:0;font-size:1.65rem">${t('adminOverview')}</h1>
+            <div style="color:var(--muted);font-size:0.9rem">${t('adminSub')}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${canEdit ? `
+              <button class="btn btn-primary btn-sm" onclick="openAddTxModal('Ricardo 2026')">${t('newTx')}</button>
+              <button class="btn btn-accent btn-sm" onclick="openRateModal()">${t('changeRate')} (${apy}%)</button>
+              <button class="btn btn-sm" onclick="openGhModal()">${t('syncGh')}</button>
+            ` : `
+              <button class="btn btn-primary btn-sm" onclick="openPinModal()">🔓 Desbloquear para Agregar/Editar</button>
+            `}
+            <button class="btn btn-sm" onclick="exportCsv()">${t('exportCsv')}</button>
+            <button class="btn btn-sm" onclick="resetAllData()">${t('resetData')}</button>
+          </div>
+        </div>
+
+        ${!canEdit ? `
+          <div class="alert alert-info">
+            ℹ️ Estás en modo lectura. Haz clic en <strong>🔒 Modo Banco</strong> arriba (PIN: <code>1234</code>) para agregar depósitos/retiros, editar movimientos, cambiar la tasa de interés o publicar cambios a GitHub.
+          </div>
+        ` : ''}
+
+        <div class="grid-3" style="margin-bottom:20px">
+          ${[
+            { key: 'ricardo', label: 'Ricardo (2026)', sum: rSum },
+            { key: 'sofia', label: 'Sofia', sum: sSum },
+            { key: 'fernanda', label: 'Fernanda', sum: fSum }
+          ].map(item => `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <strong style="font-size:1.1rem">${item.label}</strong>
+                <button class="btn btn-sm" onclick="selectUser('${item.key}')">Ver Perfil →</button>
+              </div>
+              <div class="row-2">
+                <div>
+                  <div class="stat-label">USD Total</div>
+                  <div style="font-size:1.35rem;font-weight:800">${fmtUsd(item.sum.usd)}</div>
+                </div>
+                <div>
+                  <div class="stat-label">MXN Total</div>
+                  <div style="font-size:1.35rem;font-weight:800">${fmtMxn(item.sum.mxn)}</div>
+                </div>
+              </div>
+              <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:0.84rem;display:flex;justify-content:space-between">
+                <span>Disponible USD: <strong class="${item.sum.availUsd>=0?'pos':'neg'}">${fmtUsd(Math.max(0, item.sum.availUsd))}</strong></span>
+                <span class="pos">Interés: +${fmtUsd(item.sum.intUsd)}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card" style="margin-bottom:20px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h3 class="section-title">📈 ${t('rateLog')} (Actual: ${apy}% APY)</h3>
+              <p class="section-sub" style="margin:0">Cada cambio queda registrado y aplica al cálculo mensual automático por Saldo Promedio Diario.</p>
+            </div>
+            ${canEdit ? `<button class="btn btn-accent btn-sm" onclick="openRateModal()">${t('changeRate')}</button>` : ''}
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fecha Efectiva</th><th>Tasa Anual (APY)</th><th>Tasa Mensual</th><th>Nota / Registro</th></tr></thead>
+              <tbody>
+                ${[...state.rateHistory].reverse().map(r => `
+                  <tr>
+                    <td>${r.date}</td>
+                    <td><span class="badge badge-teal">${r.rate}%</span></td>
+                    <td>${(r.rate / 12).toFixed(3)}% / mes</td>
+                    <td>${r.note}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h3 class="section-title">📋 Todos los Movimientos Recientes</h3>
+              <p class="section-sub" style="margin:0">Edita o elimina cualquier entrada cuando Modo Banco esté desbloqueado.</p>
+            </div>
+            ${canEdit ? `<button class="btn btn-primary btn-sm" onclick="openAddTxModal('Ricardo 2026')">${t('newTx')}</button>` : ''}
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cuenta</th>
+                  <th>${t('date')}</th>
+                  <th>${t('type')}</th>
+                  <th>${t('details')}</th>
+                  <th class="num">${t('usd')}</th>
+                  <th class="num">${t('mxn')}</th>
+                  ${canEdit ? `<th>${t('actions')}</th>` : ''}
+                </tr>
+              </thead>
+              <tbody>
+                ${allRecent.slice(0, 60).map(r => `
+                  <tr>
+                    <td><strong>${r.acc}</strong></td>
+                    <td style="white-space:nowrap">${r.date}</td>
+                    <td><span class="badge ${r.autoInterest ? 'badge-teal' : (r.usd < 0 || r.mxn < 0 ? 'badge-red' : 'badge-green')}">${r.type}</span></td>
+                    <td>${r.details || '-'}</td>
+                    <td class="num ${r.usd > 0 ? 'pos' : (r.usd < 0 ? 'neg' : '')}">${r.usd !== 0 ? fmtUsd(r.usd) : '-'}</td>
+                    <td class="num ${r.mxn > 0 ? 'pos' : (r.mxn < 0 ? 'neg' : '')}">${r.mxn !== 0 ? fmtMxn(r.mxn) : '-'}</td>
+                    ${canEdit ? `
+                      <td style="white-space:nowrap">
+                        ${!r.autoInterest ? `
+                          <button class="btn btn-sm" onclick="openEditTxModal('${r.acc}','${r.id}')" title="Editar">✏️</button>
+                          <button class="btn btn-sm btn-danger" onclick="deleteTx('${r.acc}','${r.id}')" title="Eliminar">🗑️</button>
+                        ` : '<span style="font-size:0.75rem;color:var(--muted)">Auto</span>'}
+                      </td>
+                    ` : ''}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      document.getElementById('brandSub').textContent = t('brandSub');
+      document.getElementById('switchUserBtn').textContent = t('switchUser');
+      const lockBtn = document.getElementById('adminLockBtn');
+      lockBtn.textContent = state.isAdminUnlocked ? t('unlocked') : t('locked');
+      lockBtn.className = state.isAdminUnlocked ? 'btn btn-sm btn-primary' : 'btn btn-sm';
+
+      const app = document.getElementById('app');
+      if (!state.currentUser) {
+        app.innerHTML = renderProfilePicker();
+      } else if (state.currentUser === 'admin') {
+        app.innerHTML = renderAdminView();
+      } else {
+        app.innerHTML = renderKidView(state.currentUser);
+        setTimeout(() => { if (document.getElementById('simAmtInput')) updateSim(); }, 0);
+      }
+    }
+
+    // Boot
+    loadState();
+    const params = new URLSearchParams(window.location.search);
+    const uParam = (params.get('user') || '').toLowerCase();
+    if (['ricardo', 'sofia', 'fernanda', 'admin'].includes(uParam)) {
+      state.currentUser = uParam;
+    }
+    render();
+    pullFromGitHub(false);
+  </script>
+</body>
+</html>
